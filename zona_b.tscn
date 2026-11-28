@@ -35,6 +35,10 @@
 [ext_resource type="Texture2D" uid="uid://7o3v8isfk1se" path="res://assets/wmremove-transformed.webp" id="zc_marco"]
 [ext_resource type="PackedScene" path="res://hud_trivia.tscn" id="zc_tri"]
 
+[ext_resource type="PackedScene" path="res://escarabajo_tinta.tscn" id="zb_escarabajo"]
+
+[ext_resource type="PackedScene" path="res://errante.tscn" id="zb_caballero"]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_ydptd"]
 size = Vector3(12.5, 6, 0.8)
 
@@ -247,30 +251,64 @@ transform = Transform3D(6.2957377, 0, 0, 0, 6.285421, 0, 0, 0, 2.8794377, -5.425
 [node name="muro20" parent="muros" unique_id=1364522960 instance=ExtResource("9_eyatn")]
 transform = Transform3D(6.2957377, 0, 0, 0, 6.285421, 0, 0, 0, 2.8794377, 7.3900776, 0.42309475, 7.035528)
 
-[node name="Archivista" parent="." unique_id=1706242067 instance=ExtResource("12_61dqb")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.55496264, 0.53880215, 1.3977203)
+[node name="CaballeroArchivo" parent="." instance=ExtResource("zb_caballero")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -3.5, 0.6, 3)
+ruta = Array[Vector3]([Vector3(0, 0, 0), Vector3(7, 0, 0)])
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Archivista" unique_id=335859391]
-stream = ExtResource("13_61dqb")
-
-[node name="Combate" type="Node" parent="Archivista" unique_id=2075433923]
+[node name="Combate" type="Node" parent="CaballeroArchivo"]
 script = ExtResource("zc_enem")
-nombre = "El Archivista"
+nombre = "Caballero del archivo"
 vida = 60
 curas = 1
 vida_baja = 20
 semilla = 13
 ritmo = 0.95
 habilidad = "escudo"
-lore = "Catalogaba cada visitante de la torre. Cuando la tinta lo alcanzó, siguió archivando… pero ahora archiva a los que no salen."
+lore = "Custodiaba el archivo de la torre. Cuando la tinta lo alcanzó siguió haciendo su ronda… pero ya no deja salir a nadie."
 radio = 2.2
 color_luz = Color(0.85, 0.45, 0.2, 1)
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Archivista" unique_id=72351907]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25225163, 1.2020802, 0.21562332)
+[node name="OmniLight3D" type="OmniLight3D" parent="CaballeroArchivo"]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0.25, 0.05)
 light_color = Color(1, 0.69803923, 0.10980392, 1)
 light_energy = 7.0
-omni_range = 5.163
+omni_range = 1.0
+
+[node name="Escarabajos" type="Node3D" parent="."]
+
+[node name="B1_Escarabajo" parent="Escarabajos" instance=ExtResource("zb_escarabajo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 1, 14)
+tono = 120.0
+
+[node name="Combate" type="Node" parent="Escarabajos/B1_Escarabajo"]
+script = ExtResource("zc_enem")
+nombre = "Escarabajo de ámbar"
+vida = 40
+danio = 12
+danio_fuerte = 18
+pesos = Array[int]([55, 30, 15])
+semilla = 21
+ritmo = 0.95
+habilidad = "hoja"
+lore = "Los escarabajos de la Sala de Cruces aprendieron a leer de tanto comer índices: ahora solo devoran las respuestas."
+punto = NodePath("..")
+
+[node name="B2_Escarabajo" parent="Escarabajos" instance=ExtResource("zb_escarabajo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 1, 8)
+tono = -110.0
+
+[node name="Combate" type="Node" parent="Escarabajos/B2_Escarabajo"]
+script = ExtResource("zc_enem")
+nombre = "Escarabajo de musgo"
+vida = 40
+danio = 12
+danio_fuerte = 18
+pesos = Array[int]([45, 35, 20])
+semilla = 22
+ritmo = 0.9
+habilidad = "llama"
+lore = "Su caparazón huele a ceniza: alguien quemó el libro donde vivía y él siguió la llama hasta aquí."
+punto = NodePath("..")
 
 [node name="Estantes" type="Node3D" parent="." unique_id=452695899]
 
