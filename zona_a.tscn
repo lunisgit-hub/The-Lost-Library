@@ -53,6 +53,8 @@
 [ext_resource type="Script" uid="uid://d2oc7cwtpawe4" path="res://enemigo_combate.gd" id="46_enemigo"]
 [ext_resource type="PackedScene" uid="uid://dpl87g27knomp" path="res://personaje/heroe.tscn" id="90_heroe"]
 
+[ext_resource type="PackedScene" path="res://escarabajo_tinta.tscn" id="50_escarabajo"]
+
 [sub_resource type="ProceduralSkyMaterial" id="CieloMat"]
 sky_top_color = Color(0.03, 0.04, 0.09, 1)
 sky_horizon_color = Color(0.06, 0.07, 0.14, 1)
@@ -1174,35 +1176,33 @@ stream = ExtResource("31_lok1l")
 
 [node name="Enemigos" type="Node3D" parent="Nivel_ZonaA" unique_id=2011305126]
 
-[node name="E1_LibroDebil" type="Node3D" parent="Nivel_ZonaA/Enemigos" unique_id=1599018151]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 20)
-metadata/hp = 25
+[node name="E1_Escarabajo" parent="Nivel_ZonaA/Enemigos" instance=ExtResource("50_escarabajo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.1, 0, 20)
 
-[node name="monster" parent="Nivel_ZonaA/Enemigos/E1_LibroDebil" unique_id=1770858054 instance=ExtResource("17_book")]
-transform = Transform3D(0.9457159, 0, 0, 0, 0.9457159, 0, 0, 0, 0.9457159, 12.095241, 1.0146334, 0.003232956)
 
-[node name="Combate" type="Node" parent="Nivel_ZonaA/Enemigos/E1_LibroDebil" unique_id=1576314787]
+[node name="Combate" type="Node" parent="Nivel_ZonaA/Enemigos/E1_Escarabajo" unique_id=1576314787]
 script = ExtResource("46_enemigo")
-nombre = "Libro débil"
+nombre = "Escarabajo de tinta"
 pesos = Array[int]([70, 20, 10])
 semilla = 3
 ritmo = 1.2
-lore = "Un herbario olvidado: sus hojas aún recuerdan qué plantas respiraban la tinta de los lectores."
-punto = NodePath("../monster")
+lore = "Un escarabajo que roía los márgenes de los herbarios. Su caparazón aún guarda las runas de las páginas que devoró."
+punto = NodePath("..")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Nivel_ZonaA/Enemigos/E1_LibroDebil" unique_id=1066679991]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.011341, 1.2020802, 0.21562386)
+[node name="OmniLight3D" type="OmniLight3D" parent="Nivel_ZonaA/Enemigos/E1_Escarabajo" unique_id=1066679991]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.2)
 light_color = Color(0.73128664, 0.22244859, 0.99999994, 1)
 light_energy = 7.0
 omni_range = 3.15
 
 [node name="E2_LibroCorrupto" parent="Nivel_ZonaA/Enemigos" unique_id=705784812 instance=ExtResource("1_57wwi")]
-transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -1, 0, 10)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -2, 0, 13.5)
 ruta = Array[Vector3]([Vector3(0, 0, 0), Vector3(10, 0, 0)])
 metadata/hp = 50
 
 [node name="Combate" type="Node" parent="Nivel_ZonaA/Enemigos/E2_LibroCorrupto" unique_id=780771787]
 script = ExtResource("46_enemigo")
+nombre = "Caballero corrupto"
 vida = 50
 semilla = 7
 habilidad = "escudo"
@@ -1214,16 +1214,14 @@ light_color = Color(0.73128664, 0.22244859, 0.99999994, 1)
 light_energy = 16.0
 omni_range = 6.0
 
-[node name="E3_GuardianTinta" type="Node3D" parent="Nivel_ZonaA/Enemigos" unique_id=1969751778]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 2)
-metadata/hp = 50
+[node name="E3_EscarabajoGuardian" parent="Nivel_ZonaA/Enemigos" instance=ExtResource("50_escarabajo")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 7.6)
+tamano = 2.4
 
-[node name="monster" parent="Nivel_ZonaA/Enemigos/E3_GuardianTinta" unique_id=619524932 instance=ExtResource("17_book")]
-transform = Transform3D(2.31175, 0, 0, 0, 2.31175, 0, 0, 0, 2.31175, 0.004516032, 1.0999999, 0.007901558)
 
-[node name="Combate" type="Node" parent="Nivel_ZonaA/Enemigos/E3_GuardianTinta" unique_id=2119323864]
+[node name="Combate" type="Node" parent="Nivel_ZonaA/Enemigos/E3_EscarabajoGuardian" unique_id=2119323864]
 script = ExtResource("46_enemigo")
-nombre = "Guardián de tinta"
+nombre = "Escarabajo guardián"
 vida = 50
 pesos = Array[int]([45, 35, 20])
 curas = 1
@@ -1232,9 +1230,9 @@ semilla = 11
 ritmo = 0.85
 habilidad = "llama"
 lore = "El diario del último bibliotecario: «Si alguien llega hasta aquí, que no queme lo que no entiende»."
-punto = NodePath("../monster")
+punto = NodePath("..")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Nivel_ZonaA/Enemigos/E3_GuardianTinta" unique_id=1286370576]
+[node name="OmniLight3D" type="OmniLight3D" parent="Nivel_ZonaA/Enemigos/E3_EscarabajoGuardian" unique_id=1286370576]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18948668, 1.4814472, 0.06866789)
 light_color = Color(0.73128664, 0.22244859, 0.99999994, 1)
 light_energy = 16.0
