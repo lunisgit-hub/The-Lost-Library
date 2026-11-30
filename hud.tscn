@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bejrng75pgwqi"]
 
 [ext_resource type="Script" uid="uid://c5d0b4snbk3op" path="res://hud.gd" id="1_hud"]
-[ext_resource type="Texture2D" uid="uid://bjimklkrccsxf" path="res://assets/barra_de_vidsa-removebg-preview (1).png" id="2_64ctp"]
+[ext_resource type="Texture2D" uid="uid://dfkg1u4l4el3h" path="res://assets/barra_de_vida_solo_vida_x2.png" id="2_8sq4i"]
 [ext_resource type="FontFile" uid="uid://dvh1um7a5e84r" path="res://assets/Cinzel-VariableFont_wght.ttf" id="3_8sq4i"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1dvwm"]
@@ -20,11 +20,11 @@ border_color = Color(1, 0.41960785, 0.41960785, 1)
 script = ExtResource("1_hud")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1777210973]
-offset_left = -111.0
-offset_top = 24.0
-offset_right = 413.0
-offset_bottom = 197.0
-texture = ExtResource("2_64ctp")
+offset_left = -113.0
+offset_top = 29.0
+offset_right = 411.0
+offset_bottom = 202.0
+texture = ExtResource("2_8sq4i")
 expand_mode = 1
 stretch_mode = 5
 
