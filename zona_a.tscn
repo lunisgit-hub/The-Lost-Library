@@ -22,7 +22,6 @@
 [ext_resource type="Texture2D" uid="uid://csu24ouogdot4" path="res://assets/image-removebg-preview (2).png" id="16_enw75"]
 [ext_resource type="PackedScene" uid="uid://dj3ch1c1k6ubu" path="res://modelos_zona_A/mancha.glb" id="16_ptl27"]
 [ext_resource type="PackedScene" uid="uid://ddppmb8y2mc1v" path="res://modelos_zona_A/mesa.glb" id="16_table"]
-[ext_resource type="PackedScene" uid="uid://dupq0rswjd113" path="res://modelos_zona_A/monster.glb" id="17_book"]
 [ext_resource type="Texture2D" uid="uid://bno6h4bb2arot" path="res://assets/upscalemedia-transformed.png" id="17_vt0wd"]
 [ext_resource type="PackedScene" uid="uid://dyja15rvyyavx" path="res://modelos_zona_A/pasto.glb" id="18_inamy"]
 [ext_resource type="PackedScene" uid="uid://q7ksqnpfyyon" path="res://modelos_zona_A/ventana.glb" id="18_w0rip"]
@@ -46,14 +45,13 @@
 [ext_resource type="PackedScene" uid="uid://b726q84gckgwm" path="res://modelos_zona_A/escalera.glb" id="32_g5tc1"]
 [ext_resource type="Script" uid="uid://bedyj56pipani" path="res://partida.gd" id="40_partida"]
 [ext_resource type="Script" uid="uid://bp17ynum7alra" path="res://salud.gd" id="41_salud"]
-[ext_resource type="PackedScene" uid="uid://bejrng75pgwqi" path="res://hud.tscn" id="42_hudvida"]
+[ext_resource type="PackedScene" path="res://hud.tscn" id="42_hudvida"]
 [ext_resource type="Script" uid="uid://drqvtol6v0bg2" path="res://combate_manager.gd" id="43_combate"]
 [ext_resource type="PackedScene" path="res://hud_trivia.tscn" id="44_trivia"]
 [ext_resource type="Script" uid="uid://hikg2st0bjcs" path="res://hud_combate.gd" id="45_hudcomb"]
 [ext_resource type="Script" uid="uid://d2oc7cwtpawe4" path="res://enemigo_combate.gd" id="46_enemigo"]
-[ext_resource type="PackedScene" uid="uid://dpl87g27knomp" path="res://personaje/heroe.tscn" id="90_heroe"]
-
 [ext_resource type="PackedScene" path="res://escarabajo_tinta.tscn" id="50_escarabajo"]
+[ext_resource type="PackedScene" path="res://personaje/heroe.tscn" id="90_heroe"]
 
 [sub_resource type="ProceduralSkyMaterial" id="CieloMat"]
 sky_top_color = Color(0.03, 0.04, 0.09, 1)
@@ -1176,9 +1174,8 @@ stream = ExtResource("31_lok1l")
 
 [node name="Enemigos" type="Node3D" parent="Nivel_ZonaA" unique_id=2011305126]
 
-[node name="E1_Escarabajo" parent="Nivel_ZonaA/Enemigos" instance=ExtResource("50_escarabajo")]
+[node name="E1_Escarabajo" parent="Nivel_ZonaA/Enemigos" unique_id=1710228983 instance=ExtResource("50_escarabajo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.1, 0, 20)
-
 
 [node name="Combate" type="Node" parent="Nivel_ZonaA/Enemigos/E1_Escarabajo" unique_id=1576314787]
 script = ExtResource("46_enemigo")
@@ -1187,7 +1184,6 @@ pesos = Array[int]([70, 20, 10])
 semilla = 3
 ritmo = 1.2
 lore = "Un escarabajo que roía los márgenes de los herbarios. Su caparazón aún guarda las runas de las páginas que devoró."
-punto = NodePath("..")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Nivel_ZonaA/Enemigos/E1_Escarabajo" unique_id=1066679991]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.2)
@@ -1203,6 +1199,7 @@ metadata/hp = 50
 [node name="Combate" type="Node" parent="Nivel_ZonaA/Enemigos/E2_LibroCorrupto" unique_id=780771787]
 script = ExtResource("46_enemigo")
 nombre = "Caballero corrupto"
+tarjeta = 2
 vida = 50
 semilla = 7
 habilidad = "escudo"
@@ -1214,10 +1211,9 @@ light_color = Color(0.73128664, 0.22244859, 0.99999994, 1)
 light_energy = 16.0
 omni_range = 6.0
 
-[node name="E3_EscarabajoGuardian" parent="Nivel_ZonaA/Enemigos" instance=ExtResource("50_escarabajo")]
+[node name="E3_EscarabajoGuardian" parent="Nivel_ZonaA/Enemigos" unique_id=854684141 instance=ExtResource("50_escarabajo")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 7.6)
 tamano = 2.4
-
 
 [node name="Combate" type="Node" parent="Nivel_ZonaA/Enemigos/E3_EscarabajoGuardian" unique_id=2119323864]
 script = ExtResource("46_enemigo")
@@ -1230,7 +1226,6 @@ semilla = 11
 ritmo = 0.85
 habilidad = "llama"
 lore = "El diario del último bibliotecario: «Si alguien llega hasta aquí, que no queme lo que no entiende»."
-punto = NodePath("..")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Nivel_ZonaA/Enemigos/E3_EscarabajoGuardian" unique_id=1286370576]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18948668, 1.4814472, 0.06866789)
@@ -2125,7 +2120,7 @@ velocidad = 8.0
 semilla = 51
 
 [node name="Modelo" parent="Luces/Luminarias/Brasero_E2_der" unique_id=447314684 instance=ExtResource("30_bras")]
-transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0.8118088, -1.2579126)
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 4.967288, 0.8118088, -1.2579126)
 
 [node name="Luna" type="Node3D" parent="Luces" unique_id=253716302]
 

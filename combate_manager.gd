@@ -165,7 +165,7 @@ func iniciar(e: EnemigoCombate) -> void:
 	if anim_cab != null:
 		anim_cab.process_mode = Node.PROCESS_MODE_ALWAYS
 		anim_cab.play("Walking", -1, 0.35) # Respira/camina lento en guardia
-	hud.abrir(e.nombre)
+	hud.abrir(e.nombre, "", e.es_jefe, e.tarjeta)
 	_activar_camara_combate(e.get_node_or_null(e.punto) as Node3D)
 	_preparar_animaciones(e)
 	_refrescar()
