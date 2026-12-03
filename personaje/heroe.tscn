@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://dpl87g27knomp"]
+[gd_scene format=3 uid="uid://koxyggx53a15"]
 
 [ext_resource type="Script" uid="uid://d0aqaa5hip3hx" path="res://heroe.gd" id="1_heroe"]
-[ext_resource type="PackedScene" uid="uid://behtkmifgx44v" path="res://assets/caminar.glb" id="2_malla"]
+[ext_resource type="PackedScene" uid="uid://bn5idgow3vea6" path="res://assets/caminar.glb" id="2_malla"]
 
 [node name="Heroe" type="Node3D" unique_id=192517628]
 script = ExtResource("1_heroe")

@@ -10,18 +10,18 @@
 [ext_resource type="Script" uid="uid://drqvtol6v0bg2" path="res://combate_manager.gd" id="9_com"]
 [ext_resource type="PackedScene" path="res://hud_trivia.tscn" id="10_tri"]
 [ext_resource type="Script" uid="uid://hikg2st0bjcs" path="res://hud_combate.gd" id="11_hc"]
-[ext_resource type="Texture2D" uid="uid://boye42marj3xf" path="res://assets/wmremove-transformed (1).jpeg" id="12_fondo"]
-[ext_resource type="FontFile" uid="uid://dvh1um7a5e84r" path="res://assets/Cinzel-VariableFont_wght.ttf" id="13_fuente"]
-[ext_resource type="Texture2D" uid="uid://dqt6b7fgd2al1" path="res://assets/Hexagonal Shape Cleanup (2).png" id="14_hex"]
-[ext_resource type="Texture2D" uid="uid://f13sqpilalwt" path="res://assets/Captura de pantalla 2026-11-12 083257.png" id="15_btn"]
-[ext_resource type="Texture2D" uid="uid://det2ay6qfeaj5" path="res://assets/Hexagonal_Shape_Cleanup-removebg-preview.png" id="16_hex2"]
-[ext_resource type="Texture2D" uid="uid://b6tq8ejpbdlap" path="res://assets/image-removebg-preview (1).png" id="17_bfondo"]
-[ext_resource type="Texture2D" uid="uid://csu24ouogdot4" path="res://assets/image-removebg-preview (2).png" id="18_div"]
-[ext_resource type="Texture2D" uid="uid://bno6h4bb2arot" path="res://assets/upscalemedia-transformed.png" id="19_brell"]
-[ext_resource type="Texture2D" uid="uid://7o3v8isfk1se" path="res://assets/wmremove-transformed.webp" id="20_marco"]
+[ext_resource type="Texture2D" uid="uid://sxatqpf6nrjp" path="res://assets/wmremove-transformed (1).jpeg" id="12_fondo"]
+[ext_resource type="FontFile" uid="uid://8rni6rlap7cg" path="res://assets/Cinzel-VariableFont_wght.ttf" id="13_fuente"]
+[ext_resource type="Texture2D" uid="uid://bupiamhyqq8kw" path="res://assets/Hexagonal Shape Cleanup (2).png" id="14_hex"]
+[ext_resource type="Texture2D" uid="uid://dbnuvtlrk6l1l" path="res://assets/Captura de pantalla 2026-11-12 083257.png" id="15_btn"]
+[ext_resource type="Texture2D" uid="uid://dcu1botksc78y" path="res://assets/Hexagonal_Shape_Cleanup-removebg-preview.png" id="16_hex2"]
+[ext_resource type="Texture2D" uid="uid://b74fd2dyhggeo" path="res://assets/image-removebg-preview (1).png" id="17_bfondo"]
+[ext_resource type="Texture2D" uid="uid://bj10gnlxh42du" path="res://assets/image-removebg-preview (2).png" id="18_div"]
+[ext_resource type="Texture2D" uid="uid://dae0egj4u8oei" path="res://assets/upscalemedia-transformed.png" id="19_brell"]
+[ext_resource type="Texture2D" uid="uid://clmtcab1hg42q" path="res://assets/wmremove-transformed.webp" id="20_marco"]
 [ext_resource type="Script" uid="uid://dithiye6ynd0n" path="res://disparador.gd" id="21_8rmer"]
 [ext_resource type="AudioStream" uid="uid://blw4xx785sofv" path="res://sonidos/victoria.mp3" id="22_x5c3r"]
-[ext_resource type="PackedScene" path="res://personaje/heroe.tscn" id="90_heroe"]
+[ext_resource type="PackedScene" uid="uid://koxyggx53a15" path="res://personaje/heroe.tscn" id="90_heroe"]
 
 [sub_resource type="Environment" id="Entorno"]
 background_mode = 1
@@ -52,7 +52,7 @@ radius = 0.35
 height = 1.75
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gcnhg"]
-size = Vector3(15, 15, 15)
+size = Vector3(30, 30, 15)
 
 [node name="zona_c" type="Node3D" unique_id=1046784894]
 
@@ -145,12 +145,12 @@ tex_divisor = ExtResource("18_div")
 tex_sello = ExtResource("20_marco")
 
 [node name="Disparador" type="Area3D" parent="." unique_id=1985597669]
-transform = Transform3D(0.2054442, 0, 0, 0, 0.2054442, 0, 0, 0, 0.2054442, 7.7786818, -0.476318, -3.2292747)
+transform = Transform3D(0.2054442, 0, 0, 0, 0.2054442, 0, 0, 0, 0.2054442, 7.7786818, -0.476318, -2.6590204)
 script = ExtResource("21_8rmer")
 escena_siguiente = "uid://cqrcvxherom08"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Disparador" unique_id=432703952]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9333509, 1.3627034, -13.564133)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.17378, 12.02565, -235.90973)
 shape = SubResource("BoxShape3D_gcnhg")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Disparador" unique_id=1768524659]
