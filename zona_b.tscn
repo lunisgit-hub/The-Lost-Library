@@ -110,13 +110,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1924706, 0, 5.085823)
 shape = SubResource("BoxShape3D_ayegb")
 
 [node name="Col_entrada" type="StaticBody3D" parent="collisiones" unique_id=1984740362]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 25.472565)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8370371, 25.472565)
 
 [node name="_CollisionShape3D_34726" type="CollisionShape3D" parent="collisiones/Col_entrada" unique_id=1641412105]
 shape = SubResource("BoxShape3D_dpv7s")
 
 [node name="Col_salida" type="StaticBody3D" parent="collisiones" unique_id=1831972422]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.7204704, -15.232925)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7826948, -15.232925)
 
 [node name="_CollisionShape3D_34726" type="CollisionShape3D" parent="collisiones/Col_salida" unique_id=296124673]
 shape = SubResource("BoxShape3D_dpv7s")
@@ -485,7 +485,7 @@ script = ExtResource("2_7ursy")
 escena_siguiente = "res://zona_c.tscn"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="puertas/puerta/Disparador" unique_id=475158526]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9333509, 1.3627034, -13.564133)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.933351, 1.3627036, -12.40699)
 shape = SubResource("BoxShape3D_r6318")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="puertas/puerta/Disparador" unique_id=345767733]

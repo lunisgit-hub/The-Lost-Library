@@ -555,8 +555,10 @@ func _boton_trazo(i: int, o: Dictionary, tam: Vector2, eje: Vector4) -> Button:
 	sbh.border_width_bottom = 2
 	sbh.skew = Vector2(0.35, 0)
 	sbh.set_corner_radius_all(int(alto / 2.0))
-	b.add_theme_stylebox_override("hover", sbh if activo else vacio)
-	b.add_theme_stylebox_override("pressed", sbh if activo else vacio)
+	var estilo_hover: StyleBox = (sbh as StyleBox) if activo else (vacio as StyleBox)
+	b.add_theme_stylebox_override("hover", estilo_hover)
+	var estilo_pressed: StyleBox = (sbh as StyleBox) if activo else (vacio as StyleBox)
+	b.add_theme_stylebox_override("pressed", estilo_pressed)
 	b.disabled = not activo
 	b.pressed.connect(_elegir.bind(i))
 	var c_txt := c_texto if activo else Color(0.48, 0.46, 0.52)
