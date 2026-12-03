@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b2i7bsna5aq1o"]
 
 [ext_resource type="PackedScene" uid="uid://dg84m1v6b8q3e" path="res://errante.tscn" id="1_57wwi"]
-[ext_resource type="PackedScene" uid="uid://d3bgnvswryoeg" path="res://modelos_zona_A/linterna.glb" id="3_5owue"]
+[ext_resource type="PackedScene" uid="uid://bv00m3rogyon3" path="res://modelos_zona_A/linterna.glb" id="3_5owue"]
 [ext_resource type="Script" uid="uid://cchv43eug6720" path="res://personaje.gd" id="3_evii1"]
 [ext_resource type="Script" uid="uid://67g8ul8ywidy" path="res://rodar.gd" id="5_tm4ya"]
 [ext_resource type="Script" uid="uid://c43r45xkk1kmo" path="res://camera_sigue.gd" id="5_v0myi"]
@@ -9,51 +9,49 @@
 [ext_resource type="Script" uid="uid://dcotlb3vuliv2" path="res://ciclo_dia.gd" id="6_o0wp1"]
 [ext_resource type="Script" uid="uid://dbo5p8hudao3i" path="res://fotometro.gd" id="8_cbh0l"]
 [ext_resource type="Script" uid="uid://dfube0o7q837r" path="res://luz_parpadeante.gd" id="10_lp"]
-[ext_resource type="Texture2D" uid="uid://boye42marj3xf" path="res://assets/wmremove-transformed (1).jpeg" id="11_annt8"]
-[ext_resource type="FontFile" uid="uid://dvh1um7a5e84r" path="res://assets/Cinzel-VariableFont_wght.ttf" id="12_8oax3"]
-[ext_resource type="PackedScene" uid="uid://dgqxnukdip61o" path="res://modelos_zona_A/puerta.glb" id="12_arch"]
-[ext_resource type="Texture2D" uid="uid://dqt6b7fgd2al1" path="res://assets/Hexagonal Shape Cleanup (2).png" id="12_kud2r"]
-[ext_resource type="Texture2D" uid="uid://f13sqpilalwt" path="res://assets/Captura de pantalla 2026-11-12 083257.png" id="13_enw75"]
-[ext_resource type="PackedScene" uid="uid://bn2xii0n4nd31" path="res://modelos_zona_A/libro_mesa.glb" id="13_lect"]
-[ext_resource type="Texture2D" uid="uid://det2ay6qfeaj5" path="res://assets/Hexagonal_Shape_Cleanup-removebg-preview.png" id="14_32pep"]
-[ext_resource type="PackedScene" uid="uid://c5t1s685hqs36" path="res://modelos_zona_A/estanteria.glb" id="14_shelf"]
-[ext_resource type="Texture2D" uid="uid://b6tq8ejpbdlap" path="res://assets/image-removebg-preview (1).png" id="15_8oax3"]
-[ext_resource type="PackedScene" uid="uid://vd5upj1g2bm1" path="res://modelos_zona_A/lampara.glb" id="15_candle"]
-[ext_resource type="Texture2D" uid="uid://csu24ouogdot4" path="res://assets/image-removebg-preview (2).png" id="16_enw75"]
-[ext_resource type="PackedScene" uid="uid://dj3ch1c1k6ubu" path="res://modelos_zona_A/mancha.glb" id="16_ptl27"]
-[ext_resource type="PackedScene" uid="uid://ddppmb8y2mc1v" path="res://modelos_zona_A/mesa.glb" id="16_table"]
-[ext_resource type="PackedScene" uid="uid://dupq0rswjd113" path="res://modelos_zona_A/monster.glb" id="17_book"]
-[ext_resource type="Texture2D" uid="uid://bno6h4bb2arot" path="res://assets/upscalemedia-transformed.png" id="17_vt0wd"]
-[ext_resource type="PackedScene" uid="uid://dyja15rvyyavx" path="res://modelos_zona_A/pasto.glb" id="18_inamy"]
-[ext_resource type="PackedScene" uid="uid://q7ksqnpfyyon" path="res://modelos_zona_A/ventana.glb" id="18_w0rip"]
+[ext_resource type="Texture2D" uid="uid://sxatqpf6nrjp" path="res://assets/wmremove-transformed (1).jpeg" id="11_annt8"]
+[ext_resource type="FontFile" uid="uid://8rni6rlap7cg" path="res://assets/Cinzel-VariableFont_wght.ttf" id="12_8oax3"]
+[ext_resource type="PackedScene" uid="uid://bwf2mvswekjji" path="res://modelos_zona_A/puerta.glb" id="12_arch"]
+[ext_resource type="Texture2D" uid="uid://bupiamhyqq8kw" path="res://assets/Hexagonal Shape Cleanup (2).png" id="12_kud2r"]
+[ext_resource type="Texture2D" uid="uid://dbnuvtlrk6l1l" path="res://assets/Captura de pantalla 2026-11-12 083257.png" id="13_enw75"]
+[ext_resource type="PackedScene" uid="uid://buedtbwfdxnwg" path="res://modelos_zona_A/libro_mesa.glb" id="13_lect"]
+[ext_resource type="Texture2D" uid="uid://dcu1botksc78y" path="res://assets/Hexagonal_Shape_Cleanup-removebg-preview.png" id="14_32pep"]
+[ext_resource type="PackedScene" uid="uid://cee6dguq4vtga" path="res://modelos_zona_A/estanteria.glb" id="14_shelf"]
+[ext_resource type="Texture2D" uid="uid://b74fd2dyhggeo" path="res://assets/image-removebg-preview (1).png" id="15_8oax3"]
+[ext_resource type="PackedScene" uid="uid://cbaena11qw6rr" path="res://modelos_zona_A/lampara.glb" id="15_candle"]
+[ext_resource type="Texture2D" uid="uid://bj10gnlxh42du" path="res://assets/image-removebg-preview (2).png" id="16_enw75"]
+[ext_resource type="PackedScene" uid="uid://di8slpmfrsje4" path="res://modelos_zona_A/mancha.glb" id="16_ptl27"]
+[ext_resource type="PackedScene" uid="uid://dfpecbhg4t416" path="res://modelos_zona_A/mesa.glb" id="16_table"]
+[ext_resource type="Texture2D" uid="uid://dae0egj4u8oei" path="res://assets/upscalemedia-transformed.png" id="17_vt0wd"]
+[ext_resource type="PackedScene" uid="uid://k1ftabm3wq2o" path="res://modelos_zona_A/pasto.glb" id="18_inamy"]
+[ext_resource type="PackedScene" uid="uid://c8l01lgc183ov" path="res://modelos_zona_A/ventana.glb" id="18_w0rip"]
 [ext_resource type="Script" uid="uid://bylh5217rak2e" path="res://herramientas/techo_oculta_cerca.gd" id="20_1isfj"]
-[ext_resource type="Texture2D" uid="uid://7o3v8isfk1se" path="res://assets/wmremove-transformed.webp" id="20_3nh0d"]
-[ext_resource type="PackedScene" uid="uid://b8wdrhbatx6mb" path="res://modelos_zona_A/muro.glb" id="20_em801"]
-[ext_resource type="PackedScene" uid="uid://cg16o6i2l2ro8" path="res://modelos_zona_A/techogood.glb" id="21_1isfj"]
-[ext_resource type="PackedScene" uid="uid://byu6eegfbr4iu" path="res://modelos_zona_A/techo.glb" id="22_e30ne"]
+[ext_resource type="Texture2D" uid="uid://clmtcab1hg42q" path="res://assets/wmremove-transformed.webp" id="20_3nh0d"]
+[ext_resource type="PackedScene" uid="uid://u7nhsid62shp" path="res://modelos_zona_A/muro.glb" id="20_em801"]
+[ext_resource type="PackedScene" uid="uid://c2cqilkwfqubi" path="res://modelos_zona_A/techogood.glb" id="21_1isfj"]
+[ext_resource type="PackedScene" uid="uid://px6uiyki7ny0" path="res://modelos_zona_A/techo.glb" id="22_e30ne"]
 [ext_resource type="Script" uid="uid://dyl6mfsyr3j5o" path="res://lectura.gd" id="23_lectura"]
-[ext_resource type="PackedScene" uid="uid://cwg01j32i8xh2" path="res://modelos_zona_A/Meshy_AI_Gothic_Ceiling_Chande_1109160622_texture.glb" id="24_iwpmq"]
+[ext_resource type="PackedScene" uid="uid://pjcv8yg01hp" path="res://modelos_zona_A/Meshy_AI_Gothic_Ceiling_Chande_1109160622_texture.glb" id="24_iwpmq"]
 [ext_resource type="Script" uid="uid://bgqmjkormhvwj" path="res://oculto_a_camara.gd" id="24_oculto"]
 [ext_resource type="Script" uid="uid://cpf7lkne21qto" path="res://luminaria.gd" id="25_lum"]
-[ext_resource type="PackedScene" uid="uid://cenackal8rlyc" path="res://modelos_zona_A/candelabro_pie.glb" id="26_cand"]
-[ext_resource type="PackedScene" uid="uid://bl4kfodr6tabc" path="res://modelos_zona_A/lampara_colgante.glb" id="27_lamp"]
-[ext_resource type="PackedScene" uid="uid://dyb2hnlweyccl" path="res://modelos_zona_A/farol_pared.glb" id="28_farol"]
-[ext_resource type="PackedScene" uid="uid://dfnwketm11mwh" path="res://modelos_zona_A/velas_libros.glb" id="29_velas"]
-[ext_resource type="PackedScene" uid="uid://ck1wtf2olddg2" path="res://modelos_zona_A/brasero_violeta.glb" id="30_bras"]
+[ext_resource type="PackedScene" uid="uid://daom15h4kcvie" path="res://modelos_zona_A/candelabro_pie.glb" id="26_cand"]
+[ext_resource type="PackedScene" uid="uid://c78up0a54rb4f" path="res://modelos_zona_A/lampara_colgante.glb" id="27_lamp"]
+[ext_resource type="PackedScene" uid="uid://c2cr5jqniqkgb" path="res://modelos_zona_A/farol_pared.glb" id="28_farol"]
+[ext_resource type="PackedScene" uid="uid://bvnphnjjt2sbg" path="res://modelos_zona_A/velas_libros.glb" id="29_velas"]
+[ext_resource type="PackedScene" uid="uid://cbrnhdvyk2y0i" path="res://modelos_zona_A/brasero_violeta.glb" id="30_bras"]
 [ext_resource type="Script" uid="uid://dithiye6ynd0n" path="res://disparador.gd" id="30_v8wf1"]
 [ext_resource type="Script" uid="uid://dfuyom5t84bes" path="res://colision_cajas.gd" id="31_col"]
 [ext_resource type="AudioStream" uid="uid://blw4xx785sofv" path="res://sonidos/victoria.mp3" id="31_lok1l"]
-[ext_resource type="PackedScene" uid="uid://b726q84gckgwm" path="res://modelos_zona_A/escalera.glb" id="32_g5tc1"]
+[ext_resource type="PackedScene" uid="uid://17lv55gcvm0n" path="res://modelos_zona_A/escalera.glb" id="32_g5tc1"]
 [ext_resource type="Script" uid="uid://bedyj56pipani" path="res://partida.gd" id="40_partida"]
 [ext_resource type="Script" uid="uid://bp17ynum7alra" path="res://salud.gd" id="41_salud"]
 [ext_resource type="PackedScene" uid="uid://bejrng75pgwqi" path="res://hud.tscn" id="42_hudvida"]
 [ext_resource type="Script" uid="uid://drqvtol6v0bg2" path="res://combate_manager.gd" id="43_combate"]
-[ext_resource type="PackedScene" path="res://hud_trivia.tscn" id="44_trivia"]
+[ext_resource type="PackedScene" uid="uid://clb36t5eslp0h" path="res://hud_trivia.tscn" id="44_trivia"]
 [ext_resource type="Script" uid="uid://hikg2st0bjcs" path="res://hud_combate.gd" id="45_hudcomb"]
 [ext_resource type="Script" uid="uid://d2oc7cwtpawe4" path="res://enemigo_combate.gd" id="46_enemigo"]
-[ext_resource type="PackedScene" uid="uid://dpl87g27knomp" path="res://personaje/heroe.tscn" id="90_heroe"]
-
 [ext_resource type="PackedScene" path="res://escarabajo_tinta.tscn" id="50_escarabajo"]
+[ext_resource type="PackedScene" path="res://personaje/heroe.tscn" id="90_heroe"]
 
 [sub_resource type="ProceduralSkyMaterial" id="CieloMat"]
 sky_top_color = Color(0.03, 0.04, 0.09, 1)
@@ -1176,9 +1174,8 @@ stream = ExtResource("31_lok1l")
 
 [node name="Enemigos" type="Node3D" parent="Nivel_ZonaA" unique_id=2011305126]
 
-[node name="E1_Escarabajo" parent="Nivel_ZonaA/Enemigos" instance=ExtResource("50_escarabajo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.1, 0, 20)
-
+[node name="E1_Escarabajo" parent="Nivel_ZonaA/Enemigos" unique_id=1710228983 instance=ExtResource("50_escarabajo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5937223, 0, 21.584335)
 
 [node name="Combate" type="Node" parent="Nivel_ZonaA/Enemigos/E1_Escarabajo" unique_id=1576314787]
 script = ExtResource("46_enemigo")
@@ -1187,7 +1184,6 @@ pesos = Array[int]([70, 20, 10])
 semilla = 3
 ritmo = 1.2
 lore = "Un escarabajo que roía los márgenes de los herbarios. Su caparazón aún guarda las runas de las páginas que devoró."
-punto = NodePath("..")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Nivel_ZonaA/Enemigos/E1_Escarabajo" unique_id=1066679991]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.2)
@@ -1207,6 +1203,7 @@ vida = 50
 semilla = 7
 habilidad = "escudo"
 lore = "Un tratado de astronomía manchado de violeta: alguien tachó las estrellas una por una."
+tarjeta = 2
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Nivel_ZonaA/Enemigos/E2_LibroCorrupto" unique_id=1527449816]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -0.015212253, 0.8737321, 0.3369577)
@@ -1214,10 +1211,9 @@ light_color = Color(0.73128664, 0.22244859, 0.99999994, 1)
 light_energy = 16.0
 omni_range = 6.0
 
-[node name="E3_EscarabajoGuardian" parent="Nivel_ZonaA/Enemigos" instance=ExtResource("50_escarabajo")]
+[node name="E3_EscarabajoGuardian" parent="Nivel_ZonaA/Enemigos" unique_id=854684141 instance=ExtResource("50_escarabajo")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 7.6)
 tamano = 2.4
-
 
 [node name="Combate" type="Node" parent="Nivel_ZonaA/Enemigos/E3_EscarabajoGuardian" unique_id=2119323864]
 script = ExtResource("46_enemigo")
@@ -1230,7 +1226,6 @@ semilla = 11
 ritmo = 0.85
 habilidad = "llama"
 lore = "El diario del último bibliotecario: «Si alguien llega hasta aquí, que no queme lo que no entiende»."
-punto = NodePath("..")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Nivel_ZonaA/Enemigos/E3_EscarabajoGuardian" unique_id=1286370576]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18948668, 1.4814472, 0.06866789)
@@ -2125,7 +2120,7 @@ velocidad = 8.0
 semilla = 51
 
 [node name="Modelo" parent="Luces/Luminarias/Brasero_E2_der" unique_id=447314684 instance=ExtResource("30_bras")]
-transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0.8118088, -1.2579126)
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 4.967288, 0.8118088, -1.2579126)
 
 [node name="Luna" type="Node3D" parent="Luces" unique_id=253716302]
 

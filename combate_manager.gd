@@ -33,6 +33,16 @@ const HABILIDADES = {
 @export var ventana_esquiva := 0.5     # esquivar (Ctrl / acción "rodar"): más fácil, pero sin Tinta ni contraataque
 @export var aviso_sonoro := 0.3        # el sonido de aviso suena esto antes del impacto (0 = sin aviso)
 @export_group("")
+@export_group("Cámara de combate")
+@export var fov_combate := 58.0
+@export var cam_atras := 3.6          # metros detrás de Velam
+@export var cam_lado := 5.0           # a la derecha de Velam (más = Velam más a la izquierda)
+@export var cam_alto := 1.8           # altura de la cámara sobre el piso
+@export var cam_mira_alto := 1.4      # altura del punto al que mira
+@export var cam_mira_mezcla := 0.7    # 0 = mira a Velam, 1 = mira al enemigo
+@export var cam_duracion := 0.6       # segundos que tarda en llegar
+@export var separacion := 5.0         # distancia mínima entre Velam y el enemigo al iniciar
+@export_group("")
 
 const SONIDOS = {
 	"parry": "res://audio/parry-win-limbus.mp3",
@@ -88,6 +98,11 @@ var ultimo_patron := ""
 
 var cam_combate: Camera3D
 var cam_anterior: Camera3D
+var _c_p0: Vector3
+var _c_p1: Vector3
+var _c_q0: Quaternion
+var _c_q1: Quaternion
+var _c_f0 := 58.0
 
 
 func _ready() -> void:
@@ -171,7 +186,7 @@ func iniciar(e: EnemigoCombate) -> void:
 	if anim_cab != null:
 		anim_cab.process_mode = Node.PROCESS_MODE_ALWAYS
 		anim_cab.play("Walking", -1, 0.35) # Respira/camina lento en guardia
-	hud.abrir(e.nombre)
+	hud.abrir(e.nombre, "", e.es_jefe, e.tarjeta)
 	_activar_camara_combate(e.get_node_or_null(e.punto) as Node3D)
 	_preparar_animaciones(e)
 	_refrescar()
@@ -227,6 +242,8 @@ func _cerrar() -> void:
 # ------------------------------------------------------------- cámara de combate
 
 func _activar_camara_combate(objetivo: Node3D) -> void:
+	if pj == null or objetivo == null:
+		return
 	# Hacer que Velam y el enemigo se miren de frente (sin inclinarse arriba/abajo)
 	var pos_enemigo_plana := Vector3(objetivo.global_position.x, pj.global_position.y, objetivo.global_position.z)
 	if pj.global_position.distance_to(pos_enemigo_plana) > 0.05:
@@ -235,40 +252,74 @@ func _activar_camara_combate(objetivo: Node3D) -> void:
 	var pos_pj_plana := Vector3(pj.global_position.x, objetivo.global_position.y, pj.global_position.z)
 	if objetivo.global_position.distance_to(pos_pj_plana) > 0.05:
 		objetivo.look_at(pos_pj_plana, Vector3.UP)
-	if pj == null or objetivo == null:
-		return
+
 	cam_anterior = get_viewport().get_camera_3d()
+	var desde := Transform3D(Basis(), pj.global_position + Vector3(0, 2, 4))
+	_c_f0 = fov_combate
 	if cam_anterior != null and cam_anterior != cam_combate:
-		cam_combate.global_transform = cam_anterior.global_transform
-		cam_combate.fov = cam_anterior.fov
+		desde = cam_anterior.global_transform
+		_c_f0 = cam_anterior.fov
+	cam_combate.global_transform = desde
+	cam_combate.fov = _c_f0
 	cam_combate.current = true
 
-	var dir_hacia_pj := pj.global_position - objetivo.global_position
-	dir_hacia_pj.y = 0.0
-	if dir_hacia_pj.length() < 0.01:
-		dir_hacia_pj = Vector3.BACK
-	dir_hacia_pj = dir_hacia_pj.normalized()
+	var a := pj.global_position
+	var b := objetivo.global_position
+	var hacia_pj := a - b
+	hacia_pj.y = 0.0
+	if hacia_pj.length() > 0.01 and hacia_pj.length() < separacion:
+		var destino := b + hacia_pj.normalized() * separacion
+		destino.y = a.y
+		var tope := _acercar_si_choca(b + Vector3(0, 1.5, 0), destino + Vector3(0, 1.5, 0))
+		destino = Vector3(tope.x, a.y, tope.z)
+		var twp := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		twp.tween_property(pj, "global_position", destino, 0.4).set_trans(Tween.TRANS_SINE)
+		a = destino
 
-	var derecha := Vector3.UP.cross(dir_hacia_pj).normalized()
+	var dir := b - a
+	dir.y = 0.0
+	if dir.length() < 0.01:
+		dir = Vector3.FORWARD
+	dir = dir.normalized()
+	var derecha := dir.cross(Vector3.UP).normalized()
 
-	# Encuadre estilo Expedition 33: sobre el hombro derecho, bajo y cercano.
-	# Si el enemigo es más bajo que Velam (escarabajos), la cámara se abre al
-	# costado y sube un poco para que Velam no lo tape.
+	# Encuadre estilo Expedition 33. Si el enemigo es más bajo que Velam
+	# (escarabajos), la cámara se abre al costado y sube un poco para que Velam no lo tape.
 	var caja := _caja_visual(objetivo)
 	var alto := caja.end.y - objetivo.global_position.y if caja.size.y > 0.05 else 2.0
 	var bajo := clampf((2.4 - alto) / 0.8, 0.0, 1.0)     # 0 = alto como el caballero, 1 = bajo
-	var pos_final := pj.global_position \
-		+ (dir_hacia_pj * (2.2 + 0.6 * bajo)) \
-		+ (derecha * (0.95 + 1.0 * bajo)) \
-		+ Vector3(0, 1.35 + 0.5 * bajo, 0)
 
-	var mira := objetivo.global_position + Vector3(0, lerpf(1.25, alto * 0.55, bajo), 0)
-	var transform_final := Transform3D(Basis(), pos_final).looking_at(mira, Vector3.UP)
+	var pos := a - dir * (cam_atras + 0.6 * bajo) + derecha * (cam_lado + 1.0 * bajo)
+	pos.y = a.y + cam_alto + 0.5 * bajo
+	pos = _acercar_si_choca(a + Vector3(0, 1.5, 0), pos)
 
-	var tw := create_tween().set_parallel(true)
-	tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	tw.tween_property(cam_combate, "fov", 50.0, 0.45).set_trans(Tween.TRANS_SINE)
-	tw.tween_property(cam_combate, "global_transform", transform_final, 0.45).set_trans(Tween.TRANS_SINE)
+	var mira := a.lerp(b, cam_mira_mezcla)
+	mira.y = a.y + lerpf(cam_mira_alto, alto * 0.55, bajo)
+	var final := Transform3D(Basis(), pos).looking_at(mira, Vector3.UP)
+
+	_c_p0 = desde.origin
+	_c_p1 = pos
+	_c_q0 = desde.basis.get_rotation_quaternion()
+	_c_q1 = final.basis.get_rotation_quaternion()
+	var tw := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tw.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_method(_mover_camara, 0.0, 1.0, cam_duracion)
+
+
+func _mover_camara(t: float) -> void:
+	cam_combate.global_transform = Transform3D(Basis(_c_q0.slerp(_c_q1, t)), _c_p0.lerp(_c_p1, t))
+	cam_combate.fov = lerpf(_c_f0, fov_combate, t)
+
+
+# Si hay una pared entre Velam y la cámara, la acerca para no atravesarla.
+func _acercar_si_choca(desde: Vector3, hasta: Vector3) -> Vector3:
+	var q := PhysicsRayQueryParameters3D.create(desde, hasta)
+	if pj is CollisionObject3D:
+		q.exclude = [(pj as CollisionObject3D).get_rid()]
+	var hit := pj.get_world_3d().direct_space_state.intersect_ray(q)
+	if hit.is_empty():
+		return hasta
+	return hit.position + (desde - hasta).normalized() * 0.3
 
 
 func _desactivar_camara_combate() -> void:
@@ -705,18 +756,28 @@ func _flotar(si: bool) -> void:
 
 
 func _velam_cayo() -> void:
-	sin_idle.append(anim_pj)
-	hud.mensaje("Velam cae…", hud.c_error)
+	if not sin_idle.has(anim_pj):
+		sin_idle.append(anim_pj)
+	if hud != null and is_instance_valid(hud):
+		hud.mensaje("Velam cae...", hud.c_error)
 	var partida := get_tree().get_first_node_in_group("partida")
-	while salud and salud.vida <= 0 and (partida == null or partida.estado == partida.Estado.JUGANDO):
+	while is_instance_valid(salud) and salud.vida <= 0 and (partida == null or (is_instance_valid(partida) and partida.estado == partida.Estado.JUGANDO)):
 		await get_tree().process_frame
-	if salud and salud.vida > 0:
-		turno.vida = vida_max_enemigo
-		enemigo.enfriado = true
-		hud.mensaje("Velam vuelve a levantarse", hud.c_sabiduria)
+		if not is_inside_tree():
+			return
+	if is_instance_valid(salud) and salud.vida > 0:
+		if turno != null and is_instance_valid(turno):
+			turno.vida = vida_max_enemigo
+		if enemigo != null and is_instance_valid(enemigo):
+			enemigo.enfriado = true
+		if hud != null and is_instance_valid(hud):
+			hud.mensaje("Velam vuelve a levantarse", hud.c_sabiduria)
 		await _esperar(pausa_mensaje)
+		if not is_inside_tree():
+			return
 	sin_idle.erase(anim_pj)
-	await _cerrar()
+	if is_inside_tree():
+		await _cerrar()
 
 
 # ------------------------------------------------------------- huir y dilema
@@ -922,8 +983,8 @@ func _camara(metodo: String, valor: float) -> void:
 			tw.parallel().tween_property(cam_combate, "v_offset", 0.0, 0.05)
 		elif metodo == "golpe_fov":
 			var tw := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-			tw.tween_property(cam_combate, "fov", 50.0 - valor, 0.08).set_trans(Tween.TRANS_QUAD)
-			tw.tween_property(cam_combate, "fov", 50.0, 0.22).set_trans(Tween.TRANS_SINE)
+			tw.tween_property(cam_combate, "fov", fov_combate - valor, 0.08).set_trans(Tween.TRANS_QUAD)
+			tw.tween_property(cam_combate, "fov", fov_combate, 0.22).set_trans(Tween.TRANS_SINE)
 		return
 	if cam.has_method(metodo):
 		cam.call(metodo, valor)
