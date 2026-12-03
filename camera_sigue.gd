@@ -250,7 +250,7 @@ func _centro_enemigo() -> Vector3:
 	return ultimo_centro
 
 
-func _destino_combate(s: float, recortar := true, giro_extra := INF) -> Vector3:
+func _destino_combate(s: float, _recortar := true, giro_extra := INF) -> Vector3:
 	if is_inf(giro_extra):
 		giro_extra = giro_combate
 	var pj := objetivo.global_position
