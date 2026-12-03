@@ -7,3 +7,5 @@ export_presets.cfg
 # Sistema
 Thumbs.db
 .DS_Store
+# Modelo original de 64 MB del escarabajo (se usa la malla reducida assets/enemigo2_malla.res)
+assets/enemigo2.glb
