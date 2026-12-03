@@ -17,6 +17,55 @@ signal dilema_elegido(op: String)
 @export var tinta_arriba := true                 # true = arriba a la izquierda, false = abajo como antes
 @export var tinta_pos := Vector2(62, 122.5)       # desde la esquina superior izquierda (justo debajo de las barras de Velam)
 
+@export_group("Menú de acciones (abanico estilo E33)")
+@export var tam_pincelada := Vector2(270, 34)      # cada trazo del menú
+@export var tam_letra_pincelada := 15
+@export var paso_abanico := Vector2(16, 44)        # cuánto baja y se corre cada trazo
+@export var giro_abanico := Vector2(4.0, 5.0)      # giro del primero y cuánto suma cada uno (grados)
+@export var usar_trazo_e33 := true                  # trazo de pincel de E33: azul normal, negro al pasar el mouse
+## Menú con la imagen oficial de los cuatro trazos (ui_combate/menu_abanico.png).
+## Con más de 4 opciones vuelve a los trazos sueltos.
+@export var usar_menu_abanico := true
+@export var tex_menu_abanico: Texture2D = preload("res://ui_combate/menu_abanico.png")
+@export var ancho_menu_abanico := 380.0
+@export var desplazamiento_menu_abanico := Vector2(0, -70)
+## Por trazo (en fracción de la imagen): x,y = inicio del eje del texto,
+## z = ángulo en grados, w = x del círculo del ícono.
+@export var ejes_abanico: Array[Vector4] = [
+	Vector4(0.0733, 0.1468, -1.4, 0.092),
+	Vector4(0.1275, 0.3065, 6.5, 0.158),
+	Vector4(0.0948, 0.4811, 16.0, 0.133),
+	Vector4(0.1525, 0.6732, 21.2, 0.183),
+]
+@export var tex_trazo_normal: Texture2D = preload("res://ui_combate/trazo_azul.png")
+@export var tex_trazo_hover: Texture2D = preload("res://ui_combate/trazo_negro.png")
+@export var usar_textura_pincel := true             # si no se usa el de E33: true = tex_boton_normal del equipo; false = trazo por código
+@export var tinte_trazo := Color(0.32, 0.22, 0.45)  # solo para el trazo por código
+@export var tinte_trazo_hover := Color(0.62, 0.45, 0.85)
+
+@export_group("Tarjetas de personaje (E33)")
+@export var usar_tarjetas := true                 # Velam y los enemigos normales usan tarjeta; el jefe, su barra con retrato
+@export var ocultar_hud_vida_en_combate := true   # esconde el HUD de vida de arriba durante la pelea (no hay dos barras)
+@export var tex_tarjeta_velam: Texture2D = preload("res://ui_combate/tarjeta_3.png")
+@export var tex_tarjeta_enemigo_1: Texture2D = preload("res://ui_combate/tarjeta_1.png")
+@export var tex_tarjeta_enemigo_2: Texture2D = preload("res://ui_combate/tarjeta_2.png")
+@export var ancho_tarjeta_velam := 300.0
+@export var ancho_tarjeta_enemigo := 250.0
+@export var c_vida_e33 := Color("#C8304A")
+# Zonas dentro de cada tarjeta, en fracciones (x, y, ancho, alto). Las "tapas"
+# son parches de tinta que cubren lo que viene pintado en la imagen.
+@export var velam_vida := Rect2(0.13, 0.722, 0.69, 0.058)
+@export var velam_numeros := Rect2(0.46, 0.585, 0.45, 0.137)
+@export var velam_tinta := Rect2(0.19, 0.792, 0.65, 0.068)
+@export var velam_rombo := Rect2(0.13, 0.835, 0.095, 0.1)
+@export var velam_tapas: Array[Rect2] = [Rect2(0.125, 0.51, 0.18, 0.15), Rect2(0.56, 0.87, 0.26, 0.1)]
+@export var enemigo1_vida := Rect2(0.1, 0.685, 0.63, 0.058)
+@export var enemigo1_numeros := Rect2(0.62, 0.612, 0.22, 0.115)
+@export var enemigo1_tapas: Array[Rect2] = [Rect2(0.11, 0.78, 0.07, 0.14), Rect2(0.18, 0.765, 0.64, 0.1)]
+@export var enemigo2_vida := Rect2(0.15, 0.713, 0.6, 0.062)
+@export var enemigo2_numeros := Rect2(0.64, 0.598, 0.27, 0.132)
+@export var enemigo2_tapas: Array[Rect2] = [Rect2(0.152, 0.84, 0.07, 0.12), Rect2(0.205, 0.765, 0.63, 0.1), Rect2(0.57, 0.88, 0.27, 0.095)]
+
 @export_group("Diseño Dilema (Leer / Quemar)")
 @export var usar_tex_panel_dilema := false
 @export var tex_panel_dilema: Texture2D
@@ -46,6 +95,11 @@ var lbl_hp_enemigo: Label
 var lbl_estados: Label
 var barra_enemigo: ProgressBar
 var barra_velam: ProgressBar
+var tarjeta_velam := {}           # {raiz, barra, numero}
+var tarjetas_enemigo: Array = []  # tarjeta 1 y 2
+var tarjeta_activa := {}          # la del enemigo de esta pelea (vacía con el jefe)
+var lbl_rombo: Label              # Tinta en el rombo de la tarjeta de Velam
+var hud_vida_oculto: Node
 var lbl_vida: Label
 var fila_velam_info: HBoxContainer
 var puntos_tinta: Array[Panel] = []
@@ -87,8 +141,21 @@ func _buscar_fuente_assets() -> Font:
 	return null
 
 
-func abrir(nombre: String, descripcion: String = "") -> void:
+func abrir(nombre: String, descripcion: String = "", es_jefe := false, tarjeta := 1) -> void:
 	lbl_enemigo.text = nombre.to_upper()
+	tarjeta_activa = {}
+	if usar_tarjetas and not tarjetas_enemigo.is_empty():
+		for t in tarjetas_enemigo:
+			t.raiz.visible = false
+		if not es_jefe:
+			tarjeta_activa = tarjetas_enemigo[clampi(tarjeta - 1, 0, tarjetas_enemigo.size() - 1)]
+			tarjeta_activa.raiz.visible = true
+		barra_enemigo.visible = es_jefe          # el jefe conserva su barra con retrato
+	if ocultar_hud_vida_en_combate and get_tree().current_scene:
+		var h := get_tree().current_scene.get_node_or_null("HUD")
+		if h != null and h is CanvasLayer and h.visible:
+			h.visible = false
+			hud_vida_oculto = h
 	if lbl_descripcion_enemigo != null:
 		lbl_descripcion_enemigo.text = descripcion
 		lbl_descripcion_enemigo.visible = descripcion != ""
@@ -101,6 +168,9 @@ func abrir(nombre: String, descripcion: String = "") -> void:
 
 
 func cerrar() -> void:
+	if hud_vida_oculto != null and is_instance_valid(hud_vida_oculto):
+		hud_vida_oculto.visible = true
+		hud_vida_oculto = null
 	var tw := create_tween()
 	tw.tween_property(raiz, "modulate:a", 0.0, 0.3)
 	await tw.finished
@@ -115,6 +185,16 @@ func actualizar(d: Dictionary) -> void:
 	barra_velam.max_value = d.vida_v_max
 	create_tween().tween_property(barra_velam, "value", float(d.vida_v), 0.25)
 	lbl_vida.text = "%d / %d" % [d.vida_v, d.vida_v_max]
+	if not tarjeta_velam.is_empty():
+		tarjeta_velam.barra.max_value = d.vida_v_max
+		create_tween().tween_property(tarjeta_velam.barra, "value", float(d.vida_v), 0.25)
+		tarjeta_velam.numero.text = "%d/%d" % [d.vida_v, d.vida_v_max]
+	if not tarjeta_activa.is_empty():
+		tarjeta_activa.barra.max_value = d.vida_e_max
+		create_tween().tween_property(tarjeta_activa.barra, "value", float(d.vida_e), 0.25)
+		tarjeta_activa.numero.text = str(d.vida_e)
+	if lbl_rombo != null:
+		lbl_rombo.text = str(d.tinta)
 	lbl_estados.text = d.estados
 	for i in puntos_tinta.size():
 		puntos_tinta[i].visible = i < d.tinta_max
@@ -132,10 +212,16 @@ func mostrar_menu(opciones: Array) -> void:
 	opciones_menu = opciones
 	for h in menu.get_children():
 		h.queue_free()
+	if usar_menu_abanico and tex_menu_abanico != null and opciones.size() <= ejes_abanico.size():
+		_menu_con_imagen(opciones)
+		return
 	for i in opciones.size():
 		var o: Dictionary = opciones[i]
 		var btn := _pincelada(i, o)
-		var pos_base := Vector2(-i * 22.0, i * 64.0)
+		# Abanico estilo Expedition 33: cada trazo un poco más abajo, más a la
+		# derecha y más girado que el anterior.
+		var pos_base := Vector2(i * paso_abanico.x, i * paso_abanico.y)
+		btn.rotation = deg_to_rad(giro_abanico.x + i * giro_abanico.y)
 		btn.position = pos_base + Vector2(60, 0)
 		btn.modulate.a = 0.0
 		menu.add_child(btn)
@@ -251,6 +337,7 @@ func _construir() -> void:
 	lbl_estados.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	arriba.add_child(lbl_estados)
 
+
 	var velam := VBoxContainer.new()
 	velam.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	velam.position = Vector2(34, -135)
@@ -321,6 +408,51 @@ func _construir() -> void:
 		p.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		fila_tinta.add_child(p)
 		puntos_tinta.append(p)
+
+	if usar_tarjetas and tex_tarjeta_velam != null:
+		# Tarjeta de Velam abajo a la derecha (como el grupo en E33). Su fila de
+		# segmentos es la Tinta y el rombo dice cuánta tiene.
+		tarjeta_velam = _crear_tarjeta(tex_tarjeta_velam, ancho_tarjeta_velam, velam_vida, velam_numeros, velam_tapas)
+		var tv: Control = tarjeta_velam.raiz
+		tv.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+		tv.position = Vector2(-tv.size.x - 22, -tv.size.y - 8)
+		raiz.add_child(tv)
+		velam.visible = false                  # la fila vieja de Tinta pasa a la tarjeta
+		fila_tinta.visible = false
+		puntos_tinta.clear()
+		var zona := Rect2(tv.size * velam_tinta.position, tv.size * velam_tinta.size)
+		tv.add_child(_tapa(zona.grow(2.0)))
+		var paso := zona.size.x / 6.0
+		for k in 6:
+			var seg := Panel.new()
+			var sbs := StyleBoxFlat.new()
+			sbs.bg_color = c_magia
+			sbs.border_color = c_oro
+			sbs.set_border_width_all(1)
+			sbs.skew = Vector2(0.25, 0)
+			seg.add_theme_stylebox_override("panel", sbs)
+			seg.position = zona.position + Vector2(k * paso + 2, 1)
+			seg.size = Vector2(paso - 5, zona.size.y - 2)
+			seg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			tv.add_child(seg)
+			puntos_tinta.append(seg)
+		var zona_rombo := Rect2(tv.size * velam_rombo.position, tv.size * velam_rombo.size)
+		tv.add_child(_tapa(zona_rombo, Color("#1C4FB8")))
+		lbl_rombo = _label("1", int(zona_rombo.size.y * 0.85), c_texto)
+		lbl_rombo.position = zona_rombo.position
+		lbl_rombo.size = zona_rombo.size
+		lbl_rombo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lbl_rombo.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		tv.add_child(lbl_rombo)
+		# Tarjetas de los enemigos normales (arriba a la izquierda).
+		for datos in [[tex_tarjeta_enemigo_1, enemigo1_vida, enemigo1_numeros, enemigo1_tapas], [tex_tarjeta_enemigo_2, enemigo2_vida, enemigo2_numeros, enemigo2_tapas]]:
+			if datos[0] == null:
+				continue
+			var te := _crear_tarjeta(datos[0], ancho_tarjeta_enemigo, datos[1], datos[2], datos[3])
+			te.raiz.position = Vector2(18, 10)
+			te.raiz.visible = false
+			raiz.add_child(te.raiz)
+			tarjetas_enemigo.append(te)
 
 	menu = Control.new()
 	menu.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
@@ -411,17 +543,126 @@ func _construir() -> void:
 	dilema.visible = false
 
 
+# Menú E33 con la imagen de los trazos: la imagen va de fondo y encima de cada
+# trazo un botón invisible girado igual, con nuestro texto y número.
+func _menu_con_imagen(opciones: Array) -> void:
+	var tam := Vector2(ancho_menu_abanico, ancho_menu_abanico * tex_menu_abanico.get_height() / float(tex_menu_abanico.get_width()))
+	var cont := Control.new()
+	cont.size = tam
+	cont.position = Vector2(menu.size.x - tam.x, (menu.size.y - tam.y) / 2.0) + desplazamiento_menu_abanico
+	cont.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	menu.add_child(cont)
+	var fondo := TextureRect.new()
+	fondo.texture = tex_menu_abanico
+	fondo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	fondo.stretch_mode = TextureRect.STRETCH_SCALE
+	fondo.size = tam
+	fondo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cont.add_child(fondo)
+	# Si hay menos de 4 opciones se usan los trazos de abajo (en E33 "Atacar"
+	# es el último trazo).
+	var primero := ejes_abanico.size() - opciones.size()
+	for i in opciones.size():
+		cont.add_child(_boton_trazo(i, opciones[i], tam, ejes_abanico[primero + i]))
+	var x_final := cont.position.x
+	cont.position.x += 60
+	cont.modulate.a = 0.0
+	var tw := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(cont, "position:x", x_final, 0.24)
+	tw.parallel().tween_property(cont, "modulate:a", 1.0, 0.18)
+	menu.visible = true
+
+
+func _boton_trazo(i: int, o: Dictionary, tam: Vector2, eje: Vector4) -> Button:
+	var activo: bool = o.activo
+	var alto := tam.y * 0.1
+	var largo := tam.x * 0.66
+	var b := Button.new()
+	b.focus_mode = Control.FOCUS_NONE
+	b.size = Vector2(largo, alto)
+	b.pivot_offset = Vector2(0, alto / 2.0)
+	b.position = Vector2(eje.x * tam.x, eje.y * tam.y - alto / 2.0)
+	b.rotation = deg_to_rad(eje.z)
+	var vacio := StyleBoxEmpty.new()
+	for est in ["normal", "focus", "disabled"]:
+		b.add_theme_stylebox_override(est, vacio)
+	# Al pasar el mouse el trazo se ilumina (velo claro + filo dorado abajo).
+	var sbh := StyleBoxFlat.new()
+	sbh.bg_color = Color(1, 0.95, 0.85, 0.14)
+	sbh.border_color = c_oro
+	sbh.border_width_bottom = 2
+	sbh.skew = Vector2(0.35, 0)
+	sbh.set_corner_radius_all(int(alto / 2.0))
+	var estilo_hover: StyleBox = (sbh as StyleBox) if activo else (vacio as StyleBox)
+	b.add_theme_stylebox_override("hover", estilo_hover)
+	var estilo_pressed: StyleBox = (sbh as StyleBox) if activo else (vacio as StyleBox)
+	b.add_theme_stylebox_override("pressed", estilo_pressed)
+	b.disabled = not activo
+	b.pressed.connect(_elegir.bind(i))
+	var c_txt := c_texto if activo else Color(0.48, 0.46, 0.52)
+
+	# Número en un rombo fino dorado (mismo lenguaje que el rombo de Tinta de
+	# Velam), derecho aunque el trazo esté girado. Tapa el círculo de la imagen.
+	var x_icono := (eje.w - eje.x) * tam.x / cos(deg_to_rad(eje.z))
+	var lado := alto * 0.92
+	var rombo := RomboNumero.new()
+	rombo.size = Vector2(lado, lado)
+	rombo.pivot_offset = rombo.size / 2.0
+	rombo.position = Vector2(x_icono - lado / 2.0, (alto - lado) / 2.0)
+	rombo.rotation = -b.rotation
+	rombo.oro = c_oro if activo else Color(0.42, 0.4, 0.46)
+	rombo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var num := _label(str(i + 1), int(lado * 0.56), c_txt)
+	num.label_settings.outline_size = 0
+	num.label_settings.shadow_color = Color(0, 0, 0, 0)
+	num.position.y = -lado * 0.03
+	num.size = rombo.size
+	num.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	num.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	rombo.add_child(num)
+	b.add_child(rombo)
+
+	var t := _label(String(o.texto).to_upper(), tam_letra_pincelada + 3, c_txt)
+	t.position = Vector2(x_icono + lado * 0.8, 0)
+	t.size = Vector2(largo - t.position.x, alto)
+	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	b.add_child(t)
+	if o.has("detalle") and o.detalle != "":
+		var d := _label(o.detalle, 11, c_magia if activo else c_txt)
+		d.position = Vector2(largo * 0.45, 0)
+		d.size = Vector2(largo * 0.52, alto)
+		d.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		d.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		b.add_child(d)
+
+	var x0 := b.position.x
+	b.mouse_entered.connect(func():
+		if activo:
+			t.label_settings.font_color = c_oro
+			rombo.encendido = true
+			num.label_settings.font_color = Color("#0D0717")
+			create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).tween_property(b, "position:x", x0 - 12.0, 0.16)
+	)
+	b.mouse_exited.connect(func():
+		t.label_settings.font_color = c_txt
+		rombo.encendido = false
+		num.label_settings.font_color = c_txt
+		create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT).tween_property(b, "position:x", x0, 0.14)
+	)
+	return b
+
+
 func _pincelada(i: int, o: Dictionary) -> Button:
 	var b := Button.new()
-	b.text = "%d   %s" % [i + 1, o.texto.to_upper()]
+	b.text = o.texto.to_upper()
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	b.custom_minimum_size = Vector2(390, 52)
-	b.size = Vector2(390, 52)
+	b.custom_minimum_size = tam_pincelada
+	b.size = tam_pincelada
 	b.focus_mode = Control.FOCUS_NONE
 	if fuente_combate != null:
 		b.add_theme_font_override("font", fuente_combate)
-	b.add_theme_font_size_override("font_size", 20)
-	b.add_theme_constant_override("outline_size", 5)
+	b.add_theme_font_size_override("font_size", tam_letra_pincelada)
+	b.add_theme_constant_override("outline_size", 4)
 	b.add_theme_color_override("font_outline_color", Color("#0D0717"))
 	var activo: bool = o.activo
 	var tinte := c_oro if activo else Color(0.35, 0.33, 0.4)
@@ -433,10 +674,29 @@ func _pincelada(i: int, o: Dictionary) -> Button:
 		b.add_theme_color_override(c, c_texto if activo else Color(0.45, 0.43, 0.5))
 	b.add_theme_color_override("font_hover_color", c_oro)
 	b.disabled = not activo
-	b.rotation = deg_to_rad(-1.5)
+	b.pivot_offset = Vector2(0, tam_pincelada.y / 2.0)
 	b.pressed.connect(_elegir.bind(i))
 
-	var x_base := -i * 22.0
+	# Insignia redonda con el número (como los botones del mando en E33).
+	var ins := Panel.new()
+	var sbi := StyleBoxFlat.new()
+	sbi.bg_color = Color("#0D0717", 0.95)
+	sbi.border_color = c_oro if activo else Color(0.35, 0.33, 0.4)
+	sbi.set_border_width_all(2)
+	sbi.set_corner_radius_all(int(tam_pincelada.y * 0.38))
+	ins.add_theme_stylebox_override("panel", sbi)
+	var lado := tam_pincelada.y * 0.76
+	ins.size = Vector2(lado, lado)
+	ins.position = Vector2(-lado * 0.45, (tam_pincelada.y - lado) / 2.0)
+	ins.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var num := _label(str(i + 1), int(tam_letra_pincelada * 0.85), c_texto if activo else Color(0.45, 0.43, 0.5))
+	num.size = ins.size
+	num.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	num.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	ins.add_child(num)
+	b.add_child(ins)
+
+	var x_base := i * paso_abanico.x
 	b.mouse_entered.connect(func():
 		if activo:
 			create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).tween_property(b, "position:x", x_base - 18.0, 0.16)
@@ -447,22 +707,33 @@ func _pincelada(i: int, o: Dictionary) -> Button:
 	)
 
 	if o.has("detalle") and o.detalle != "":
-		var d := _label(o.detalle, 13, c_magia if activo else tinte)
-		d.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
-		d.position = Vector2(-165, -9)
-		d.size = Vector2(150, 18)
+		# El detalle va chico dentro del trazo, a la derecha, para no chocar con el siguiente.
+		var d := _label(o.detalle, 11, c_magia if activo else tinte)
+		d.position = Vector2(tam_pincelada.x * 0.4, (tam_pincelada.y - 14) / 2.0)
+		d.size = Vector2(tam_pincelada.x * 0.55, 14)
 		d.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		d.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		b.add_child(d)
 	return b
 
 
 func _estilo_boton(es_hover: bool, activo: bool) -> StyleBox:
+	if usar_trazo_e33 and tex_trazo_normal != null:
+		var st := StyleBoxTexture.new()
+		st.texture = tex_trazo_hover if (es_hover and activo and tex_trazo_hover != null) else tex_trazo_normal
+		st.content_margin_left = tam_pincelada.y * 0.7
+		st.content_margin_right = 14
+		st.modulate_color = Color.WHITE if activo else Color(0.5, 0.5, 0.55, 0.65)
+		return st
 	var tex := tex_boton_hover if (es_hover and tex_boton_hover != null) else tex_boton_normal
+	if not usar_textura_pincel:
+		return _trazo_tinta(es_hover, activo)
 	if tex != null:
+		# Colores originales del equipo: textura tal cual; hover con su textura propia.
 		var sbt := StyleBoxTexture.new()
 		sbt.texture = tex
-		sbt.content_margin_left = 26
-		sbt.content_margin_right = 20
+		sbt.content_margin_left = tam_pincelada.y * 0.55
+		sbt.content_margin_right = 12
 		if not activo:
 			sbt.modulate_color = Color(0.45, 0.45, 0.45, 0.7)
 		elif es_hover and tex_boton_hover == null:
@@ -473,6 +744,30 @@ func _estilo_boton(es_hover: bool, activo: bool) -> StyleBox:
 	var fondo := Color("#2B194D", 0.95) if es_hover else Color("#0B0E1A", 0.88)
 	var borde := c_oro if (es_hover and activo) else (c_magia if activo else Color(0.35, 0.33, 0.4))
 	return _trazo(fondo, borde)
+
+
+# Trazo de tinta del menú (estilo E33): casi negro con un velo violeta, punta
+# afilada a la derecha y una línea dorada abajo cuando está elegido.
+func _trazo_tinta(es_hover: bool, activo: bool) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = Color("#2A1640", 0.96) if es_hover else Color("#0D0717", 0.86)
+	if not activo:
+		s.bg_color = Color("#0D0717", 0.55)
+	s.border_color = c_oro if (es_hover and activo) else Color(c_magia, 0.55 if activo else 0.2)
+	s.border_width_bottom = 2
+	s.border_width_left = 0
+	s.corner_radius_top_left = 2
+	s.corner_radius_bottom_left = int(tam_pincelada.y * 0.5)
+	s.corner_radius_top_right = int(tam_pincelada.y * 0.9)
+	s.corner_radius_bottom_right = 2
+	s.skew = Vector2(0.35, 0)
+	s.content_margin_left = tam_pincelada.y * 0.6
+	s.content_margin_right = 12
+	s.shadow_color = Color(0, 0, 0, 0.55)
+	s.shadow_size = 6
+	s.shadow_offset = Vector2(3, 3)
+	s.anti_aliasing = true
+	return s
 
 
 func _trazo(fondo: Color, borde: Color) -> StyleBoxFlat:
@@ -550,6 +845,67 @@ func _barra(color: Color, tam: Vector2) -> ProgressBar:
 	p.add_theme_stylebox_override("background", fondo)
 	p.add_theme_stylebox_override("fill", lleno)
 	return p
+
+
+# Barra roja estilo E33 (inclinada, con brillo arriba) para dentro de los marcos.
+func _estilo_barra_e33(p: ProgressBar) -> void:
+	var fondo := StyleBoxFlat.new()
+	fondo.bg_color = Color(0, 0, 0, 0.55)
+	fondo.skew = Vector2(0.2, 0)
+	var lleno := StyleBoxFlat.new()
+	lleno.bg_color = c_vida_e33
+	lleno.border_width_top = 2
+	lleno.border_color = c_vida_e33.lightened(0.35)
+	lleno.skew = Vector2(0.2, 0)
+	p.add_theme_stylebox_override("background", fondo)
+	p.add_theme_stylebox_override("fill", lleno)
+
+
+# Tarjeta de personaje: la imagen tal cual, con parches de tinta encima de lo
+# que viene pintado (números, íconos) y nuestra barra y números reales.
+func _crear_tarjeta(tex: Texture2D, ancho: float, vida: Rect2, numeros: Rect2, tapas: Array) -> Dictionary:
+	var t := TextureRect.new()
+	t.texture = tex
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_SCALE
+	t.size = Vector2(ancho, ancho * tex.get_height() / float(tex.get_width()))
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for r in tapas:
+		t.add_child(_tapa(Rect2(t.size * r.position, t.size * r.size)))
+	var zona_num := Rect2(t.size * numeros.position, t.size * numeros.size)
+	t.add_child(_tapa(zona_num))
+	var barra := ProgressBar.new()
+	barra.show_percentage = false
+	_estilo_barra_e33(barra)
+	_colocar_en_hueco(barra, t.size, vida)
+	t.add_child(barra)
+	var num := _label("", int(zona_num.size.y * 0.9), c_texto)
+	num.label_settings.outline_color = Color("#7A1023")
+	num.position = zona_num.position
+	num.size = zona_num.size
+	num.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	num.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	t.add_child(num)
+	return {"raiz": t, "barra": barra, "numero": num}
+
+
+func _tapa(r: Rect2, color := Color(0.04, 0.03, 0.05, 1.0)) -> Panel:
+	var p := Panel.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = color
+	sb.set_corner_radius_all(3)
+	sb.anti_aliasing = true
+	p.add_theme_stylebox_override("panel", sb)
+	p.position = r.position
+	p.size = r.size
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return p
+
+
+func _colocar_en_hueco(c: Control, tam_marco: Vector2, hueco: Rect2) -> void:
+	c.custom_minimum_size = Vector2.ZERO
+	c.position = tam_marco * hueco.position
+	c.size = tam_marco * hueco.size
 
 
 func _barra_jefe(tam: Vector2) -> ProgressBar:
@@ -637,3 +993,30 @@ class AnilloParry extends Control:
 			draw_arc(c, r_meta, 0, TAU, 64, c_magia, 8.0, true)
 			var fuente := get_theme_default_font()
 			draw_string(fuente, c + Vector2(-60, r_meta + 34), "¡ESPACIO!", HORIZONTAL_ALIGNMENT_CENTER, 120, 20, c_texto)
+
+
+# Rombo del número del menú: tinta oscura que tapa el ícono de la imagen,
+# filo dorado fino y una segunda línea interior tenue. Al pasar el mouse se
+# llena de oro.
+class RomboNumero extends Control:
+	var oro := Color(0.85, 0.7, 0.4)
+	var encendido := false:
+		set(v):
+			encendido = v
+			queue_redraw()
+
+	func _rombo(c: Vector2, r: float) -> PackedVector2Array:
+		return PackedVector2Array([c + Vector2(0, -r), c + Vector2(r, 0), c + Vector2(0, r), c + Vector2(-r, 0)])
+
+	func _draw() -> void:
+		var c := size / 2.0
+		var r := minf(size.x, size.y) / 2.0
+		draw_circle(c, r * 0.78, Color("#0D0717", 0.92))   # tapa el círculo de la imagen
+		var afuera := _rombo(c, r * 0.98)
+		draw_colored_polygon(afuera, oro if encendido else Color("#120A1E", 0.97))
+		afuera.append(afuera[0])
+		draw_polyline(afuera, oro, 1.6, true)
+		if not encendido:
+			var adentro := _rombo(c, r * 0.74)
+			adentro.append(adentro[0])
+			draw_polyline(adentro, Color(oro, 0.38), 1.0, true)
