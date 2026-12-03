@@ -9,3 +9,6 @@ Thumbs.db
 .DS_Store
 # Modelo original de 64 MB del escarabajo (se usa la malla reducida assets/enemigo2_malla.res)
 assets/enemigo2.glb
+
+# Plugins locales del editor (Ziva): cada uno los instala en su PC
+addons/

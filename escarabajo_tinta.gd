@@ -50,7 +50,7 @@ var vida_previa := -1
 @onready var capa: Node3D = $Cuerpo/Capa        # lo mueve el código cada cuadro
 @onready var malla: MeshInstance3D = $Cuerpo/Capa/Malla
 @onready var anim: AnimationPlayer = $AnimationPlayer
-@onready var ojos: OmniLight3D = $Cuerpo/Capa/Ojos
+@onready var ojos: OmniLight3D = get_node_or_null("Cuerpo/Capa/Ojos")
 @onready var combate: Node = get_node_or_null("Combate")
 
 var destello: StandardMaterial3D
@@ -70,7 +70,8 @@ func _ready() -> void:
 	# Sigue vivo aunque el mundo esté en pausa (el combate pausa el árbol), para
 	# que respire y reaccione en la pelea. La IA sí se detiene en pausa.
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	anim.play("idle")
+	if anim != null and anim.has_animation("idle"):
+		anim.play("idle")
 	_elegir_destino()
 
 
@@ -83,7 +84,7 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	reloj = maxf(reloj - delta, 0.0)
 	var ve := _lo_ve()
-	if ve:
+	if ve and jugador != null:
 		ultimo_visto = jugador.global_position
 	var nuevo := _decidir(ve)
 	if nuevo != estado:
@@ -95,9 +96,11 @@ func _physics_process(delta: float) -> void:
 				_elegir_destino()
 		Estado.ALERTA:
 			_frenar(delta)
-			_mirar_a(jugador.global_position, delta)
+			if jugador != null:
+				_mirar_a(jugador.global_position, delta)
 		Estado.PERSEGUIR:
-			_ir_a(jugador.global_position, rapidez_persecucion, delta)
+			if jugador != null:
+				_ir_a(jugador.global_position, rapidez_persecucion, delta)
 		Estado.BUSCAR:
 			if _ir_a(ultimo_visto, rapidez_patrulla * 1.3, delta):
 				rotate_y(delta * 2.5)             # mira alrededor
@@ -119,7 +122,7 @@ func _decidir(ve: bool) -> Estado:
 			if reloj <= 0.0:
 				return Estado.PERSEGUIR if ve else Estado.BUSCAR
 		Estado.PERSEGUIR:
-			if not ve or _distancia(jugador.global_position) > rango_olvido:
+			if not ve or jugador == null or _distancia(jugador.global_position) > rango_olvido:
 				return Estado.BUSCAR
 		Estado.BUSCAR:
 			if ve:
@@ -159,7 +162,10 @@ func _lo_ve() -> bool:
 	frente.y = 0.0
 	if d > 1.5 and rad_to_deg(frente.normalized().angle_to(hacia.normalized())) > angulo_vision / 2.0:
 		return false
-	var q := PhysicsRayQueryParameters3D.create(global_position + Vector3(0, 0.8 * tamano, 0), jugador.global_position + Vector3(0, 1.0, 0))
+	var q := PhysicsRayQueryParameters3D.create(
+		global_position + Vector3(0, 0.8 * tamano, 0),
+		jugador.global_position + Vector3(0, 1.0, 0)
+	)
 	q.exclude = [get_rid()]
 	var golpe := get_world_3d().direct_space_state.intersect_ray(q)
 	return golpe.is_empty() or golpe.collider == jugador
@@ -224,7 +230,7 @@ func _process(delta: float) -> void:
 	# Al inclinarse gira sobre las patas: se levanta lo justo para no hundirse en el piso.
 	capa.position.y = _alzar() + resp + rebote
 	# Cambia entre quieto y caminar según se mueva (fuera del combate).
-	if not get_tree().paused:
+	if not get_tree().paused and anim != null:
 		var quiere := "Walking" if rapidez > 0.3 else "idle"
 		if anim.current_animation in ["idle", "Walking"] and anim.current_animation != quiere:
 			anim.play(quiere, 0.2, 1.0 + paso * 0.6)
@@ -238,6 +244,8 @@ func _process(delta: float) -> void:
 static var _extremos_por_malla := {}
 
 func _extremos() -> PackedVector3Array:
+	if malla == null or malla.mesh == null:
+		return PackedVector3Array()
 	var clave := malla.mesh.get_rid().get_id() * 31 + hash(malla.transform)
 	if _extremos_por_malla.has(clave):
 		return _extremos_por_malla[clave]
@@ -249,7 +257,7 @@ func _extremos() -> PackedVector3Array:
 	# Para cada giro posible (adelante/atrás y de lado), el vértice más bajo.
 	for gx in range(-45, 70, 5):
 		for gz in range(-15, 20, 5):
-			var abajo := (Basis.from_euler(Vector3(deg_to_rad(gx), 0, deg_to_rad(gz))).inverse() * Vector3.DOWN)
+			var abajo := Basis.from_euler(Vector3(deg_to_rad(gx), 0, deg_to_rad(gz))).inverse() * Vector3.DOWN
 			var mejor := 0
 			var mejor_d := -INF
 			for i in puntos.size():
@@ -266,10 +274,13 @@ func _extremos() -> PackedVector3Array:
 
 
 func _alzar() -> float:
-	var giro := Basis.from_euler(capa.rotation) * Basis.from_scale(capa.scale)
+	var extremos := _extremos()
+	if extremos.is_empty():
+		return 0.0
+	var xf_giro := Basis.from_euler(capa.rotation) * Basis.from_scale(capa.scale)
 	var minimo := INF
-	for p in _extremos():
-		minimo = minf(minimo, (giro * p).y)
+	for p in extremos:
+		minimo = minf(minimo, (xf_giro * p).y)
 	return -minimo
 
 
@@ -288,6 +299,8 @@ func _vigilar_golpes() -> void:
 # Otro color con la misma textura (shader de giro de tono). Los ojos y la tinta
 # toman el mismo tono para que todo combine.
 func _recolorear() -> void:
+	if malla == null or malla.mesh == null:
+		return
 	var original := malla.mesh.surface_get_material(0) as StandardMaterial3D
 	var sm := ShaderMaterial.new()
 	sm.shader = load("res://recolor_tono.gdshader")
@@ -302,23 +315,28 @@ func _recolorear() -> void:
 	malla.set_surface_override_material(0, sm)
 	var h := fposmod(color_tinta.h + tono / 360.0, 1.0)
 	color_tinta = Color.from_hsv(h, color_tinta.s, color_tinta.v)
-	ojos.light_color = Color.from_hsv(h, 0.65, 1.0)
+	if ojos != null:
+		ojos.light_color = Color.from_hsv(h, 0.65, 1.0)
 
 
 func golpeado(muere := false) -> void:
-	destello.albedo_color.a = 0.85
-	var tw := create_tween()
-	tw.set_process_mode(Tween.TWEEN_PROCESS_IDLE)
-	tw.tween_property(destello, "albedo_color:a", 0.0, 0.35)
-	tinta.amount = 60 if muere else 26
-	tinta.restart()
+	if destello != null:
+		destello.albedo_color.a = 0.85
+		var tw := create_tween()
+		tw.set_process_mode(Tween.TWEEN_PROCESS_IDLE)
+		tw.tween_property(destello, "albedo_color:a", 0.0, 0.35)
+	if tinta != null:
+		tinta.amount = 60 if muere else 26
+		tinta.restart()
 	_temblor(0.18 if muere else 0.1, 0.3)
-	if not muere and anim.has_animation("hit") and anim.current_animation != "attack-melee-right":
+	if not muere and anim != null and anim.has_animation("hit") and anim.current_animation != "attack-melee-right":
 		anim.play("hit", 0.05)
 		anim.queue("idle")
 
 
 func _temblor(fuerza: float, dur: float) -> void:
+	if malla == null:
+		return
 	var tw := create_tween()
 	for i in 6:
 		tw.tween_property(malla, "position", Vector3(randf_range(-1, 1), 0, randf_range(-1, 1)) * fuerza, dur / 6.0)
@@ -326,7 +344,8 @@ func _temblor(fuerza: float, dur: float) -> void:
 
 
 func _brillo_ojos(e: float) -> void:
-	create_tween().tween_property(ojos, "light_energy", e, 0.25)
+	if ojos != null:
+		create_tween().tween_property(ojos, "light_energy", e, 0.25)
 
 
 func _crear_efectos() -> void:
@@ -335,7 +354,8 @@ func _crear_efectos() -> void:
 	destello.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	destello.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 	destello.albedo_color = Color(color_tinta.lightened(0.35), 0.0)
-	malla.material_overlay = destello
+	if malla != null:
+		malla.material_overlay = destello
 
 	tinta = CPUParticles3D.new()
 	tinta.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -364,6 +384,8 @@ func _crear_efectos() -> void:
 
 # Animaciones hechas por código sobre el nodo "Cuerpo" (posición, giro, escala).
 func _crear_animaciones() -> void:
+	if anim == null:
+		return
 	var lib := AnimationLibrary.new()
 	lib.add_animation("idle", _anim(2.0, true, [
 		[0.0, Vector3.ZERO, Vector3.ZERO, Vector3.ONE],
@@ -398,14 +420,14 @@ func _anim(largo: float, bucle: bool, claves: Array) -> Animation:
 	a.loop_mode = Animation.LOOP_LINEAR if bucle else Animation.LOOP_NONE
 	var tp := a.add_track(Animation.TYPE_VALUE)
 	a.track_set_path(tp, "Cuerpo:position")
-	var tr := a.add_track(Animation.TYPE_VALUE)
-	a.track_set_path(tr, "Cuerpo:rotation")
+	var tr_rot := a.add_track(Animation.TYPE_VALUE)
+	a.track_set_path(tr_rot, "Cuerpo:rotation")
 	var ts := a.add_track(Animation.TYPE_VALUE)
 	a.track_set_path(ts, "Cuerpo:scale")
 	for c in claves:
 		a.track_insert_key(tp, c[0], c[1])
-		a.track_insert_key(tr, c[0], Vector3(deg_to_rad(c[2].x), deg_to_rad(c[2].y), deg_to_rad(c[2].z)))
+		a.track_insert_key(tr_rot, c[0], Vector3(deg_to_rad(c[2].x), deg_to_rad(c[2].y), deg_to_rad(c[2].z)))
 		a.track_insert_key(ts, c[0], c[3])
-	for tr_i in [tp, tr, ts]:
+	for tr_i in [tp, tr_rot, ts]:
 		a.track_set_interpolation_type(tr_i, Animation.INTERPOLATION_CUBIC)
 	return a
