@@ -44,7 +44,7 @@ const HABILIDADES = {
 @export_group("")
 
 const SONIDOS = {
-	"parry": "res://sonidos/parry.wav",
+	"parry": "res://audio/parry-win-limbus.mp3",
 	"aviso": "res://sonidos/aviso_golpe.wav",
 	"herida": "res://sonidos/herida.wav",
 	"esquiva": "res://sonidos/esquiva.wav",
@@ -274,12 +274,18 @@ func _activar_camara_combate(objetivo: Node3D) -> void:
 	dir = dir.normalized()
 	var derecha := dir.cross(Vector3.UP).normalized()
 
-	var pos := a - dir * cam_atras + derecha * cam_lado
-	pos.y = a.y + cam_alto
+	# Encuadre estilo Expedition 33. Si el enemigo es más bajo que Velam
+	# (escarabajos), la cámara se abre al costado y sube un poco para que Velam no lo tape.
+	var caja := _caja_visual(objetivo)
+	var alto := caja.end.y - objetivo.global_position.y if caja.size.y > 0.05 else 2.0
+	var bajo := clampf((2.4 - alto) / 0.8, 0.0, 1.0)     # 0 = alto como el caballero, 1 = bajo
+
+	var pos := a - dir * (cam_atras + 0.6 * bajo) + derecha * (cam_lado + 1.0 * bajo)
+	pos.y = a.y + cam_alto + 0.5 * bajo
 	pos = _acercar_si_choca(a + Vector3(0, 1.5, 0), pos)
 
 	var mira := a.lerp(b, cam_mira_mezcla)
-	mira.y = a.y + cam_mira_alto
+	mira.y = a.y + lerpf(cam_mira_alto, alto * 0.55, bajo)
 	var final := Transform3D(Basis(), pos).looking_at(mira, Vector3.UP)
 
 	_c_p0 = desde.origin
