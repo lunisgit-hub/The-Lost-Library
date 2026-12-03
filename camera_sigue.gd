@@ -208,6 +208,19 @@ func enfocar_combate(enemigo: Node3D) -> void:
 	_elegir_toma(true)
  
  
+func saltar() -> void:
+	if objetivo == null:
+		return
+	dist_actual = distancia
+	if en_combate:
+		foco_suave = _foco_combate()
+		global_position = _destino_combate(lado)
+	else:
+		foco_suave = _foco()
+		global_position = _destino()
+	_mirar()
+
+
 func soltar_combate() -> void:
 	en_combate = false
 	enemigo_combate = null

@@ -17,6 +17,7 @@ const HABILIDADES = {
 	"hoja": {"nombre": "Hoja cortante", "costo": 2, "detalle": "2 Tinta · 15 seguro"},
 	"escudo": {"nombre": "Página escudo", "costo": 2, "detalle": "2 Tinta · parry 0.5 s"},
 	"llama": {"nombre": "Llama de Alejandría", "costo": 3, "detalle": "3 Tinta · +10 y quema"},
+	"cura": {"nombre": "Pluma restauradora", "costo": 2, "detalle": "2 Tinta · +25 HP"},
 }
 
 @export var tinta_inicial := 1
@@ -43,6 +44,7 @@ const SONIDOS = {
 var altavoces := {}
 var esquiva_presionada := false
 @export var danio_hoja := 15
+@export var cura_pluma := 25
 @export var extra_llama := 10
 @export var danio_quema := 10
 @export var turnos_quema := 2
@@ -160,6 +162,10 @@ func iniciar(e: EnemigoCombate) -> void:
 	enfurecido = false
 	trivia.enemigo = turno
 	get_tree().paused = true
+	fase = Fase.ELECCION
+	var arena = get_tree().get_first_node_in_group("arena_combate")
+	if arena and not es_jefe:
+		await arena.entrar(pj, e)
 	enemigo.en_combate(true)
 	var anim_cab := enemigo.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if anim_cab != null:
@@ -209,6 +215,9 @@ func _cerrar() -> void:
 	_desactivar_camara_combate()
 	enemigo.en_combate(false)
 	await hud.cerrar()
+	var arena = get_tree().get_first_node_in_group("arena_combate")
+	if arena and arena.get("activa"):
+		await arena.salir()
 	var partida := get_tree().get_first_node_in_group("partida")
 	# Si la partida terminó (ganó o perdió), ella maneja la pausa y el reinicio.
 	if partida == null or partida.estado == partida.Estado.JUGANDO:
@@ -307,6 +316,16 @@ func _accion_jugador(id: String) -> void:
 			hud.mensaje("Hoja cortante", hud.c_papel.lightened(0.4))
 			_golpe_de_velam()
 			_danar(danio_hoja, hud.c_texto)
+			await _esperar(pausa_mensaje)
+		"cura":
+			_gastar("cura")
+			if salud:
+				var tope: int = salud.vida_inicial if salud.vida_inicial > 0 else 100
+				salud.vida = mini(salud.vida + cura_pluma, tope)
+				salud.cambio.emit(salud.vida)
+			_numero("+%d" % cura_pluma, _sobre_velam(), hud.c_sabiduria, true)
+			hud.mensaje("Pluma restauradora: recuperas %d HP" % cura_pluma, hud.c_sabiduria)
+			_refrescar()
 			await _esperar(pausa_mensaje)
 		"escudo":
 			_gastar("escudo")
@@ -539,10 +558,7 @@ func _parry_golpe(espera: float, amago: bool, ventana: float, danio: int, i: int
 				break
 		if t >= espera + maxf(ventana, ventana_esquiva) * 0.5:
 			break
-		if mostrar_ventana and t >= espera - ventana * 0.5:
-			hud.parry("ventana")
-		else:
-			hud.parry("atento", t)
+		hud.parry("aviso", clampf(t / maxf(espera, 0.01), 0.0, 1.0))
 	if not golpeo:
 		_impacto_enemigo()
 	var tp := (parry_ms - inicio) / 1000.0
@@ -718,8 +734,15 @@ func _dilema() -> void:
 	enemigo.cargando(false)
 	_enemigo_cae()
 	var h: String = enemigo.habilidad
+	if habilidades.has(h) or not HABILIDADES.has(h):
+		var libres: Array = []
+		for k in HABILIDADES:
+			if not habilidades.has(k):
+				libres.append(k)
+		h = libres[azar.randi() % libres.size()] if not libres.is_empty() else ""
+	var premio: String = HABILIDADES[h].nombre if h != "" else "Restaurar vida"
 	hud.mensaje("")
-	hud.mostrar_dilema(enemigo.nombre, enemigo.lore, HABILIDADES[h].nombre)
+	hud.mostrar_dilema(enemigo.nombre, enemigo.lore, premio)
 	var op: String = await hud.dilema_elegido
 	var clave := enemigo.clave()
 	var repetido := tomos.has(clave)
@@ -729,10 +752,16 @@ func _dilema() -> void:
 		tomos[clave] = "leido"
 		hud.mensaje("Lees el tomo · reloj de trivia: %s s" % Lectura.reloj_trivia(), hud.c_sabiduria)
 	else:
-		if not habilidades.has(h):
-			habilidades.append(h)
 		tomos[clave] = "quemado"
-		hud.mensaje("El tomo arde · aprendes «%s»" % HABILIDADES[h].nombre, hud.c_error)
+		if h != "":
+			habilidades.append(h)
+			hud.mensaje("El tomo arde · aprendes «%s»" % HABILIDADES[h].nombre, hud.c_error)
+		else:
+			if salud:
+				var tope: int = salud.vida_inicial if salud.vida_inicial > 0 else 100
+				salud.vida = mini(salud.vida + 35, tope)
+				salud.cambio.emit(salud.vida)
+			hud.mensaje("Ya dominas todas las habilidades · el fuego te devuelve 35 HP", hud.c_error)
 	print("combate: ", enemigo.nombre, " vencido · tomo ", tomos[clave], " · leídos ", tomos_leidos(), " (final sabiduría con 6)")
 	await _esperar(pausa_mensaje * 1.5)
 	enemigo.vencer()
