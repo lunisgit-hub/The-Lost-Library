@@ -152,6 +152,25 @@ func cambiar(ruta: String) -> void:
 	ocupado = false
 
 
+func cubrir(duracion := 0.35) -> void:
+	if ocupado:
+		return
+	velo.mouse_filter = Control.MOUSE_FILTER_STOP
+	caja.modulate.a = 0.0
+	var tw := create_tween()
+	tw.tween_property(velo, "modulate:a", 1.0, duracion)
+	await tw.finished
+
+
+func descubrir(duracion := 0.45) -> void:
+	if ocupado:
+		return
+	var tw := create_tween()
+	tw.tween_property(velo, "modulate:a", 0.0, duracion)
+	await tw.finished
+	velo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+
 func _progreso(v: float) -> void:
 	relleno.size = Vector2(fondo_barra.custom_minimum_size.x * clampf(v, 0.0, 1.0), 3)
 
