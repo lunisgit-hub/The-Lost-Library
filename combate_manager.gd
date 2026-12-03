@@ -689,18 +689,28 @@ func _flotar(si: bool) -> void:
 
 
 func _velam_cayo() -> void:
-	sin_idle.append(anim_pj)
-	hud.mensaje("Velam cae…", hud.c_error)
+	if not sin_idle.has(anim_pj):
+		sin_idle.append(anim_pj)
+	if hud != null and is_instance_valid(hud):
+		hud.mensaje("Velam cae...", hud.c_error)
 	var partida := get_tree().get_first_node_in_group("partida")
-	while salud and salud.vida <= 0 and (partida == null or partida.estado == partida.Estado.JUGANDO):
+	while is_instance_valid(salud) and salud.vida <= 0 and (partida == null or (is_instance_valid(partida) and partida.estado == partida.Estado.JUGANDO)):
 		await get_tree().process_frame
-	if salud and salud.vida > 0:
-		turno.vida = vida_max_enemigo
-		enemigo.enfriado = true
-		hud.mensaje("Velam vuelve a levantarse", hud.c_sabiduria)
+		if not is_inside_tree():
+			return
+	if is_instance_valid(salud) and salud.vida > 0:
+		if turno != null and is_instance_valid(turno):
+			turno.vida = vida_max_enemigo
+		if enemigo != null and is_instance_valid(enemigo):
+			enemigo.enfriado = true
+		if hud != null and is_instance_valid(hud):
+			hud.mensaje("Velam vuelve a levantarse", hud.c_sabiduria)
 		await _esperar(pausa_mensaje)
+		if not is_inside_tree():
+			return
 	sin_idle.erase(anim_pj)
-	await _cerrar()
+	if is_inside_tree():
+		await _cerrar()
 
 
 # ------------------------------------------------------------- huir y dilema
