@@ -7,37 +7,36 @@
 [ext_resource type="Script" uid="uid://67g8ul8ywidy" path="res://rodar.gd" id="6_r8jko"]
 [ext_resource type="AudioStream" uid="uid://diiv8d10aclwf" path="res://sonidos/perder.mp3" id="7_yaqui"]
 [ext_resource type="Script" uid="uid://c43r45xkk1kmo" path="res://camera_sigue.gd" id="8_n70iv"]
-[ext_resource type="PackedScene" uid="uid://b8wdrhbatx6mb" path="res://modelos_zona_A/muro.glb" id="9_eyatn"]
-[ext_resource type="PackedScene" uid="uid://dupq0rswjd113" path="res://modelos_zona_A/monster.glb" id="9_ydptd"]
-[ext_resource type="PackedScene" uid="uid://c5t1s685hqs36" path="res://modelos_zona_A/estanteria.glb" id="10_r0ps7"]
-[ext_resource type="PackedScene" uid="uid://dgqxnukdip61o" path="res://modelos_zona_A/puerta.glb" id="11_61dqb"]
+[ext_resource type="PackedScene" uid="uid://u7nhsid62shp" path="res://modelos_zona_A/muro.glb" id="9_eyatn"]
+[ext_resource type="PackedScene" uid="uid://ri8dm7idq8mw" path="res://modelos_zona_A/monster.glb" id="9_ydptd"]
+[ext_resource type="PackedScene" uid="uid://cee6dguq4vtga" path="res://modelos_zona_A/estanteria.glb" id="10_r0ps7"]
+[ext_resource type="PackedScene" uid="uid://bwf2mvswekjji" path="res://modelos_zona_A/puerta.glb" id="11_61dqb"]
 [ext_resource type="AudioStream" uid="uid://blw4xx785sofv" path="res://sonidos/victoria.mp3" id="11_dpv7s"]
-[ext_resource type="PackedScene" path="res://archivista.tscn" id="12_61dqb"]
-[ext_resource type="PackedScene" uid="uid://vd5upj1g2bm1" path="res://modelos_zona_A/lampara.glb" id="12_r0ps7"]
-[ext_resource type="AudioStream" uid="uid://bvgdrcadnnags" path="res://sonidos/ataque.mp3" id="13_61dqb"]
-[ext_resource type="PackedScene" uid="uid://ck1wtf2olddg2" path="res://modelos_zona_A/brasero_violeta.glb" id="15_ayegb"]
-[ext_resource type="PackedScene" uid="uid://bn2xii0n4nd31" path="res://modelos_zona_A/libro_mesa.glb" id="17_6bod1"]
-[ext_resource type="PackedScene" uid="uid://dyb2hnlweyccl" path="res://modelos_zona_A/farol_pared.glb" id="18_yaqui"]
+[ext_resource type="PackedScene" uid="uid://cbaena11qw6rr" path="res://modelos_zona_A/lampara.glb" id="12_r0ps7"]
+[ext_resource type="PackedScene" uid="uid://cbrnhdvyk2y0i" path="res://modelos_zona_A/brasero_violeta.glb" id="15_ayegb"]
+[ext_resource type="PackedScene" uid="uid://buedtbwfdxnwg" path="res://modelos_zona_A/libro_mesa.glb" id="17_6bod1"]
+[ext_resource type="PackedScene" uid="uid://c2cr5jqniqkgb" path="res://modelos_zona_A/farol_pared.glb" id="18_yaqui"]
+[ext_resource type="Script" uid="uid://bylh5217rak2e" path="res://herramientas/techo_oculta_cerca.gd" id="35_ppckn"]
+[ext_resource type="PackedScene" uid="uid://c2cqilkwfqubi" path="res://modelos_zona_A/techogood.glb" id="36_qnp7s"]
+[ext_resource type="PackedScene" uid="uid://px6uiyki7ny0" path="res://modelos_zona_A/techo.glb" id="37_gvaca"]
 [ext_resource type="PackedScene" path="res://personaje/heroe.tscn" id="90_heroe"]
 [ext_resource type="Script" uid="uid://bp17ynum7alra" path="res://salud.gd" id="92_salud"]
 [ext_resource type="PackedScene" uid="uid://bejrng75pgwqi" path="res://hud.tscn" id="93_hud"]
-[ext_resource type="Texture2D" uid="uid://b6tq8ejpbdlap" path="res://assets/image-removebg-preview (1).png" id="zc_bfondo"]
-[ext_resource type="Texture2D" uid="uid://bno6h4bb2arot" path="res://assets/upscalemedia-transformed.png" id="zc_brell"]
-[ext_resource type="Texture2D" uid="uid://f13sqpilalwt" path="res://assets/Captura de pantalla 2026-11-12 083257.png" id="zc_btn"]
-[ext_resource type="Script" uid="uid://drqvtol6v0bg2" path="res://combate_manager.gd" id="zc_com"]
-[ext_resource type="Texture2D" uid="uid://csu24ouogdot4" path="res://assets/image-removebg-preview (2).png" id="zc_div"]
-[ext_resource type="Script" uid="uid://d2oc7cwtpawe4" path="res://enemigo_combate.gd" id="zc_enem"]
-[ext_resource type="Texture2D" uid="uid://boye42marj3xf" path="res://assets/wmremove-transformed (1).jpeg" id="zc_fondo"]
-[ext_resource type="FontFile" uid="uid://dvh1um7a5e84r" path="res://assets/Cinzel-VariableFont_wght.ttf" id="zc_fuente"]
-[ext_resource type="Script" uid="uid://hikg2st0bjcs" path="res://hud_combate.gd" id="zc_hc"]
-[ext_resource type="Texture2D" uid="uid://dqt6b7fgd2al1" path="res://assets/Hexagonal Shape Cleanup (2).png" id="zc_hex"]
-[ext_resource type="Texture2D" uid="uid://det2ay6qfeaj5" path="res://assets/Hexagonal_Shape_Cleanup-removebg-preview.png" id="zc_hex2"]
-[ext_resource type="Texture2D" uid="uid://7o3v8isfk1se" path="res://assets/wmremove-transformed.webp" id="zc_marco"]
-[ext_resource type="PackedScene" path="res://hud_trivia.tscn" id="zc_tri"]
-
+[ext_resource type="PackedScene" uid="uid://dg84m1v6b8q3e" path="res://errante.tscn" id="zb_caballero"]
 [ext_resource type="PackedScene" path="res://escarabajo_tinta.tscn" id="zb_escarabajo"]
-
-[ext_resource type="PackedScene" path="res://errante.tscn" id="zb_caballero"]
+[ext_resource type="Texture2D" uid="uid://b74fd2dyhggeo" path="res://assets/image-removebg-preview (1).png" id="zc_bfondo"]
+[ext_resource type="Texture2D" uid="uid://dae0egj4u8oei" path="res://assets/upscalemedia-transformed.png" id="zc_brell"]
+[ext_resource type="Texture2D" uid="uid://dbnuvtlrk6l1l" path="res://assets/Captura de pantalla 2026-11-12 083257.png" id="zc_btn"]
+[ext_resource type="Script" uid="uid://drqvtol6v0bg2" path="res://combate_manager.gd" id="zc_com"]
+[ext_resource type="Texture2D" uid="uid://bj10gnlxh42du" path="res://assets/image-removebg-preview (2).png" id="zc_div"]
+[ext_resource type="Script" uid="uid://d2oc7cwtpawe4" path="res://enemigo_combate.gd" id="zc_enem"]
+[ext_resource type="Texture2D" uid="uid://sxatqpf6nrjp" path="res://assets/wmremove-transformed (1).jpeg" id="zc_fondo"]
+[ext_resource type="FontFile" uid="uid://8rni6rlap7cg" path="res://assets/Cinzel-VariableFont_wght.ttf" id="zc_fuente"]
+[ext_resource type="Script" uid="uid://hikg2st0bjcs" path="res://hud_combate.gd" id="zc_hc"]
+[ext_resource type="Texture2D" uid="uid://bupiamhyqq8kw" path="res://assets/Hexagonal Shape Cleanup (2).png" id="zc_hex"]
+[ext_resource type="Texture2D" uid="uid://dcu1botksc78y" path="res://assets/Hexagonal_Shape_Cleanup-removebg-preview.png" id="zc_hex2"]
+[ext_resource type="Texture2D" uid="uid://clmtcab1hg42q" path="res://assets/wmremove-transformed.webp" id="zc_marco"]
+[ext_resource type="PackedScene" path="res://hud_trivia.tscn" id="zc_tri"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ydptd"]
 size = Vector3(12.5, 6, 0.8)
@@ -49,10 +48,10 @@ size = Vector3(12.5, 6, 0.8)
 size = Vector3(30, 6, 0.8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_61dqb"]
-size = Vector3(0.8, 6, 30)
+size = Vector3(0.8, 6, 40)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_r0ps7"]
-size = Vector3(0.8, 6, 30)
+size = Vector3(0.8, 6, 40)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yaqui"]
 albedo_color = Color(0, 0.61448836, 0.6211069, 1)
@@ -89,6 +88,9 @@ size = Vector2(3.2, 3.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_r6318"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_uxa2c"]
+size = Vector3(30, 1, 50)
+
 [node name="zona_b" type="Node3D" unique_id=1561083163]
 
 [node name="collisiones" type="Node3D" parent="." unique_id=1615546404]
@@ -113,16 +115,24 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 25.472565)
 [node name="_CollisionShape3D_34726" type="CollisionShape3D" parent="collisiones/Col_entrada" unique_id=1641412105]
 shape = SubResource("BoxShape3D_dpv7s")
 
+[node name="Col_salida" type="StaticBody3D" parent="collisiones" unique_id=1831972422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.7204704, -15.232925)
+
+[node name="_CollisionShape3D_34726" type="CollisionShape3D" parent="collisiones/Col_salida" unique_id=296124673]
+shape = SubResource("BoxShape3D_dpv7s")
+
 [node name="Col_izq" type="StaticBody3D" parent="collisiones" unique_id=987941192]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5917, 2.5, 8.225971)
 
 [node name="_CollisionShape3D_34724" type="CollisionShape3D" parent="collisiones/Col_izq" unique_id=1675215226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.9118347)
 shape = SubResource("BoxShape3D_61dqb")
 
 [node name="Col_der" type="StaticBody3D" parent="collisiones" unique_id=2079939515]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.816021, 2.5, 7.880272)
 
 [node name="_CollisionShape3D_34725" type="CollisionShape3D" parent="collisiones/Col_der" unique_id=1676031863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.4956512)
 shape = SubResource("BoxShape3D_r0ps7")
 
 [node name="luz" type="OmniLight3D" parent="." unique_id=432031483]
@@ -251,15 +261,14 @@ transform = Transform3D(6.2957377, 0, 0, 0, 6.285421, 0, 0, 0, 2.8794377, -5.425
 [node name="muro20" parent="muros" unique_id=1364522960 instance=ExtResource("9_eyatn")]
 transform = Transform3D(6.2957377, 0, 0, 0, 6.285421, 0, 0, 0, 2.8794377, 7.3900776, 0.42309475, 7.035528)
 
-[node name="CaballeroArchivo" parent="." instance=ExtResource("zb_caballero")]
+[node name="CaballeroArchivo" parent="." unique_id=382542366 instance=ExtResource("zb_caballero")]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -3.5, 0.6, 3)
 ruta = Array[Vector3]([Vector3(0, 0, 0), Vector3(7, 0, 0)])
 
-[node name="Combate" type="Node" parent="CaballeroArchivo"]
+[node name="Combate" type="Node" parent="CaballeroArchivo" unique_id=861396683]
 script = ExtResource("zc_enem")
 nombre = "Caballero del archivo"
 vida = 60
-tarjeta = 2
 curas = 1
 vida_baja = 20
 semilla = 13
@@ -268,20 +277,21 @@ habilidad = "escudo"
 lore = "Custodiaba el archivo de la torre. Cuando la tinta lo alcanzó siguió haciendo su ronda… pero ya no deja salir a nadie."
 radio = 2.2
 color_luz = Color(0.85, 0.45, 0.2, 1)
+tarjeta = 2
 
-[node name="OmniLight3D" type="OmniLight3D" parent="CaballeroArchivo"]
+[node name="OmniLight3D" type="OmniLight3D" parent="CaballeroArchivo" unique_id=643678342]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0.25, 0.05)
 light_color = Color(1, 0.69803923, 0.10980392, 1)
 light_energy = 7.0
 omni_range = 1.0
 
-[node name="Escarabajos" type="Node3D" parent="."]
+[node name="Escarabajos" type="Node3D" parent="." unique_id=536097664]
 
-[node name="B1_Escarabajo" parent="Escarabajos" instance=ExtResource("zb_escarabajo")]
+[node name="B1_Escarabajo" parent="Escarabajos" unique_id=1200735772 instance=ExtResource("zb_escarabajo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 1, 14)
 tono = 120.0
 
-[node name="Combate" type="Node" parent="Escarabajos/B1_Escarabajo"]
+[node name="Combate" type="Node" parent="Escarabajos/B1_Escarabajo" unique_id=651265474]
 script = ExtResource("zc_enem")
 nombre = "Escarabajo de ámbar"
 vida = 40
@@ -290,15 +300,13 @@ danio_fuerte = 18
 pesos = Array[int]([55, 30, 15])
 semilla = 21
 ritmo = 0.95
-habilidad = "hoja"
 lore = "Los escarabajos de la Sala de Cruces aprendieron a leer de tanto comer índices: ahora solo devoran las respuestas."
-punto = NodePath("..")
 
-[node name="B2_Escarabajo" parent="Escarabajos" instance=ExtResource("zb_escarabajo")]
+[node name="B2_Escarabajo" parent="Escarabajos" unique_id=36750927 instance=ExtResource("zb_escarabajo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 1, 8)
 tono = -110.0
 
-[node name="Combate" type="Node" parent="Escarabajos/B2_Escarabajo"]
+[node name="Combate" type="Node" parent="Escarabajos/B2_Escarabajo" unique_id=1212879914]
 script = ExtResource("zc_enem")
 nombre = "Escarabajo de musgo"
 vida = 40
@@ -309,7 +317,6 @@ semilla = 22
 ritmo = 0.9
 habilidad = "llama"
 lore = "Su caparazón huele a ceniza: alguien quemó el libro donde vivía y él siguió la llama hasta aquí."
-punto = NodePath("..")
 
 [node name="Estantes" type="Node3D" parent="." unique_id=452695899]
 
@@ -563,3 +570,68 @@ tex_boton_quemar = ExtResource("zc_btn")
 tam_panel_dilema = Vector2(800, 230)
 tex_divisor = ExtResource("zc_div")
 tex_sello = ExtResource("zc_marco")
+
+[node name="Techo" type="Node3D" parent="." unique_id=947770770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6154299, 3.0984297, -10.810226)
+script = ExtResource("35_ppckn")
+
+[node name="techogood" parent="Techo" unique_id=1841430625 instance=ExtResource("36_qnp7s")]
+transform = Transform3D(32.41547, 0, 0, 0, 10.684694, 0, 0, 0, 96.43021, 0.09213257, 7.5989714, 20.369574)
+
+[node name="techogood2" parent="Techo" unique_id=671948622 instance=ExtResource("36_qnp7s")]
+transform = Transform3D(32.41547, 0, 0, 0, 10.684694, 0, 0, 0, 98.52311, 0.09213257, 7.5989714, 26.0413)
+
+[node name="techogood4" parent="Techo" unique_id=1414595946 instance=ExtResource("36_qnp7s")]
+transform = Transform3D(32.41547, 0, 0, 0, 10.684694, 0, 0, 0, 98.52311, 0.09213257, 7.5989714, 14.653758)
+
+[node name="techogood5" parent="Techo" unique_id=1119503897 instance=ExtResource("36_qnp7s")]
+transform = Transform3D(32.41547, 0, 0, 0, 10.684694, 0, 0, 0, 98.52311, 0.09213257, 6.6622458, 8.82837)
+
+[node name="techogood3" parent="Techo" unique_id=247962011 instance=ExtResource("36_qnp7s")]
+transform = Transform3D(32.41547, 0, 0, 0, 10.684694, 0, 0, 0, 66.58239, 0.09213257, 7.327508, 30.526583)
+
+[node name="techogood6" parent="Techo" unique_id=347137806 instance=ExtResource("36_qnp7s")]
+transform = Transform3D(32.41547, 0, 0, 0, 10.684694, 0, 0, 0, 66.58239, 0.09213257, 5.5790157, 3.1746292)
+
+[node name="techogood7" parent="Techo" unique_id=410199681 instance=ExtResource("36_qnp7s")]
+transform = Transform3D(32.41547, 0, 0, 0, 10.684694, 0, 0, 0, 66.58239, 0.09213257, 5.5790157, 35.614994)
+
+[node name="Arco_0" type="Node3D" parent="Techo" unique_id=1121508117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 5.35)
+
+[node name="techo" parent="Techo/Arco_0" unique_id=1044756781 instance=ExtResource("37_gvaca")]
+transform = Transform3D(29.766241, 0, 0, 0, 7.427978, 0, 0, 0, 4.14336, 0.021804107, 3.4836771, 0.0030349963)
+
+[node name="Arco_1" type="Node3D" parent="Techo" unique_id=156325440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 11)
+
+[node name="techo" parent="Techo/Arco_1" unique_id=5608132 instance=ExtResource("37_gvaca")]
+transform = Transform3D(29.766241, 0, 0, 0, 7.427978, 0, 0, 0, 4.14336, 0.021804107, 3.4836771, 0.0030349963)
+
+[node name="Arco_2" type="Node3D" parent="Techo" unique_id=1831558712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 17)
+
+[node name="techo" parent="Techo/Arco_2" unique_id=2143003377 instance=ExtResource("37_gvaca")]
+transform = Transform3D(29.766241, 0, 0, 0, 7.427978, 0, 0, 0, 4.14336, 0.021804107, 3.4836771, 0.0030349963)
+
+[node name="Arco_3" type="Node3D" parent="Techo" unique_id=389057292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 23)
+
+[node name="techo" parent="Techo/Arco_3" unique_id=1148692220 instance=ExtResource("37_gvaca")]
+transform = Transform3D(29.766241, 0, 0, 0, 7.427978, 0, 0, 0, 4.14336, 0.021804107, 3.4836771, 0.0030349963)
+
+[node name="Arco_4" type="Node3D" parent="Techo" unique_id=1397851125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 29)
+
+[node name="techo" parent="Techo/Arco_4" unique_id=48441593 instance=ExtResource("37_gvaca")]
+transform = Transform3D(29.766241, 0, 0, 0, 7.427978, 0, 0, 0, 4.14336, 0.021804107, 3.4836771, 0.0030349963)
+
+[node name="Arco_5" type="Node3D" parent="Techo" unique_id=325831674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 34.65)
+
+[node name="techo" parent="Techo/Arco_5" unique_id=511560185 instance=ExtResource("37_gvaca")]
+transform = Transform3D(29.766241, 0, 0, 0, 7.427978, 0, 0, 0, 28.06614, 0.021804107, 2.03203, -1.5529175)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Techo" unique_id=2006327650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.804844, 20.322342)
+shape = SubResource("BoxShape3D_uxa2c")
