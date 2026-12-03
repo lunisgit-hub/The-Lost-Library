@@ -18,6 +18,7 @@ var reproductores: Array[AudioStreamPlayer] = []
 var activo := 0
 var actual := ""
 var tw: Tween
+var cache := {}
 
 
 func _ready():
@@ -69,7 +70,9 @@ func _cambiar(nombre: String):
 	var viejo := reproductores[activo]
 	activo = 1 - activo
 	var nuevo := reproductores[activo]
-	var pista = load(pistas[nombre])
+	if not cache.has(nombre):
+		cache[nombre] = load(pistas[nombre])
+	var pista = cache[nombre]
 	if pista is AudioStreamMP3:
 		pista.loop = nombre != "combate"    # el combate repite solo su tramo
 	nuevo.stream = pista

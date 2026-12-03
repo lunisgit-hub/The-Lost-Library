@@ -235,6 +235,19 @@ func _separar_jugador(dir_hacia: Vector3, cuanto: float) -> void:
 		destino.x = segura.x
 		destino.z = segura.z
 	objetivo.global_position = destino
+ 
+ 
+func saltar() -> void:
+	if objetivo == null:
+		return
+	dist_actual = distancia
+	if en_combate:
+		foco_suave = _foco_combate()
+		global_position = _destino_combate(lado)
+	else:
+		foco_suave = _foco()
+		global_position = _destino()
+	_mirar()
 
 
 func soltar_combate() -> void:
