@@ -15,7 +15,7 @@ extends Node
 @export var vida_baja := 0
 @export var semilla := 1
 @export var ritmo := 1.0                # segundos de aviso antes de cada golpe
-@export_enum("hoja", "escudo", "llama") var habilidad := "hoja"   # la que da al quemar su tomo
+@export_enum("hoja", "escudo", "llama", "cura") var habilidad := "hoja"   # la que da al quemar su tomo
 @export_multiline var lore := "Un tomo de herbario: las plantas de la torre respiraban la tinta de los que leían."
 @export var radio := 1.8                # metros para que empiece el combate
 @export var punto: NodePath = ^".."     # dónde está el enemigo que se ve
@@ -154,14 +154,4 @@ func _estallido(donde: Vector3) -> void:
 	escena.add_child(p)
 	p.global_position = donde
 	p.emitting = true
-	var destello := OmniLight3D.new()
-	destello.process_mode = Node.PROCESS_MODE_ALWAYS
-	destello.light_color = color_luz
-	destello.light_energy = 6.0
-	destello.omni_range = 6.0 if not es_jefe else 14.0
-	escena.add_child(destello)
-	destello.global_position = donde
-	var tw := destello.create_tween()
-	tw.tween_property(destello, "light_energy", 0.0, 1.0)
-	tw.tween_callback(destello.queue_free)
 	get_tree().create_timer(p.lifetime + 0.5, true, false, true).timeout.connect(p.queue_free)

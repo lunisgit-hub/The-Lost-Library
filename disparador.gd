@@ -6,6 +6,7 @@ signal evento(posicion: Vector3)
 @export var que_representa: String = "fallar enigma"
 # NUEVO: Ruta a la escena de la siguiente zona
 @export_file("*.tscn") var escena_siguiente: String = "" 
+@export var contar_sobrevivientes := true
 
 @onready var audio_victoria: AudioStreamPlayer = $AudioStreamPlayer if has_node("AudioStreamPlayer") else null
 
@@ -26,19 +27,17 @@ func _physics_process(_delta: float) -> void:
 	if ahora and not antes:
 		evento.emit(global_position)
 	antes = ahora
-	if jugador_dentro and not usado and enemigos_vivos() == 0:
-		_on_body_entered(jugador_dentro)
 
 func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("jugador"):
 		jugador_dentro = body
 	if body.is_in_group("jugador") and not usado:
-		var vivos := enemigos_vivos()
-		if vivos > 0:
-			if not avisando:
-				avisar_bloqueo(vivos)
-			return
 		usado = true
+		if contar_sobrevivientes:
+			var vivos := enemigos_vivos()
+			anotar_sobrevivientes(get_tree(), vivos)
+			if vivos > 0:
+				avisar_sobrevivientes(vivos)
 		print("¡El jugador llegó a la puerta! ¡Victoria!")
 		
 		# Reproducir el sonido de victoria
@@ -102,4 +101,47 @@ func avisar_bloqueo(vivos: int) -> void:
 	tw.tween_interval(2.2)
 	tw.tween_property(l, "modulate:a", 0.0, 0.6)
 	tw.tween_callback(func(): avisando = false)
+	tw.tween_callback(capa.queue_free)
+
+static func anotar_sobrevivientes(arbol: SceneTree, vivos: int) -> void:
+	var r := arbol.root
+	var mapa: Dictionary = r.get_meta("sobrevivientes", {})
+	var clave := arbol.current_scene.scene_file_path if arbol.current_scene else "?"
+	mapa[clave] = vivos
+	r.set_meta("sobrevivientes", mapa)
+
+
+static func total_sobrevivientes(arbol: SceneTree) -> int:
+	var mapa: Dictionary = arbol.root.get_meta("sobrevivientes", {})
+	var n := 0
+	for k in mapa:
+		n += int(mapa[k])
+	return n
+
+
+func avisar_sobrevivientes(vivos: int) -> void:
+	var capa := CanvasLayer.new()
+	capa.layer = 101
+	capa.process_mode = Node.PROCESS_MODE_ALWAYS
+	get_tree().root.add_child(capa)
+	var l := Label.new()
+	l.text = ("Dejas 1 enemigo atrás" if vivos == 1 else "Dejas %d enemigos atrás" % vivos) + "… el Bibliotecario se hará más fuerte"
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	l.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	l.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	l.position.y -= 110
+	l.add_theme_font_size_override("font_size", 28)
+	l.add_theme_color_override("font_color", Color(1.0, 0.55, 0.5))
+	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
+	l.add_theme_constant_override("shadow_offset_y", 3)
+	var fuente := load("res://assets/CormorantGaramond-MediumItalic.woff2") as Font
+	if fuente:
+		l.add_theme_font_override("font", fuente)
+	l.modulate.a = 0.0
+	capa.add_child(l)
+	var tw := capa.create_tween()
+	tw.tween_property(l, "modulate:a", 1.0, 0.3)
+	tw.tween_interval(2.4)
+	tw.tween_property(l, "modulate:a", 0.0, 0.6)
 	tw.tween_callback(capa.queue_free)

@@ -7,6 +7,7 @@ extends Node3D
 @export var fin_avenida = -23.0
 @export var centro_arena = Vector3(0, 0, -36)
 @export var radio_arena = 16.0
+@export var solo_utilidades = false
 
 const MADERA = Color(0.16, 0.1, 0.06)
 const CORTEZA = Color(0.085, 0.05, 0.03)
@@ -39,6 +40,13 @@ var esperando_salida = false
 
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	if solo_utilidades:
+		rng.seed = semilla
+		mat_corteza = material(CORTEZA, 0.92)
+		mat_corteza.rim_enabled = true
+		mat_corteza.rim = 0.35
+		mat_corteza.rim_tint = 0.6
+		return
 	construir()
 	if not Engine.is_editor_hint():
 		preparar_salida()

@@ -979,8 +979,14 @@ class AnilloParry extends Control:
 		var r_meta := 52.0
 		draw_arc(c, r_meta, 0, TAU, 64, Color(c_texto, 0.8), 3.0, true)
 		if fase == "aviso":
-			var r := lerpf(150.0, r_meta, f)
-			draw_arc(c, r, 0, TAU, 64, Color(c_magia, 0.35 + 0.5 * f), 4.0, true)
+			var r := lerpf(155.0, r_meta, f)
+			var cerca := clampf((f - 0.8) / 0.2, 0.0, 1.0)
+			if cerca > 0.0:
+				draw_circle(c, r_meta - 3.0, Color(c_magia, 0.22 * cerca))
+				draw_arc(c, r_meta, 0, TAU, 64, Color(c_magia, cerca), 3.0 + 4.0 * cerca, true)
+			draw_arc(c, r, 0, TAU, 64, Color(c_magia, 0.3 + 0.65 * f), 3.0 + 3.0 * f, true)
+			var fuente_v := get_theme_default_font()
+			draw_string(fuente_v, c + Vector2(-140, r_meta + 34), "PARRY: ESPACIO / CLIC DER.  ·  ESQUIVAR: CTRL", HORIZONTAL_ALIGNMENT_CENTER, 280, 14, Color(c_texto, 0.7))
 		elif fase == "atento":
 			# Sin cuenta regresiva: solo avisa que viene un golpe. El momento
 			# exacto hay que leerlo en el enemigo (como en Expedition 33).
