@@ -259,6 +259,7 @@ ruta = Array[Vector3]([Vector3(0, 0, 0), Vector3(7, 0, 0)])
 script = ExtResource("zc_enem")
 nombre = "Caballero del archivo"
 vida = 60
+tarjeta = 2
 curas = 1
 vida_baja = 20
 semilla = 13

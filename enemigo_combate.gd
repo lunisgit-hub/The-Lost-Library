@@ -21,6 +21,8 @@ extends Node
 @export var punto: NodePath = ^".."     # dónde está el enemigo que se ve
 @export var color_luz := Color(0.56, 0.26, 0.82)
 @export var es_jefe := false
+## Tarjeta de vida en el combate: 1 o 2 (los jefes usan su barra con retrato).
+@export_range(1, 2) var tarjeta := 1
 
 var turno: Node
 var luz: OmniLight3D
