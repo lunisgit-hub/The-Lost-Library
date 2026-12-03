@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://clb36t5eslp0h"]
 
-[ext_resource type="Script" path="res://hud_trivia.gd" id="1_hud"]
+[ext_resource type="Script" uid="uid://cr52lcdhj7c40" path="res://hud_trivia.gd" id="1_hud"]
 
-[node name="HudTrivia" type="CanvasLayer"]
+[node name="HudTrivia" type="CanvasLayer" unique_id=952843638]
 script = ExtResource("1_hud")

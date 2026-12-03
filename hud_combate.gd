@@ -13,6 +13,10 @@ signal dilema_elegido(op: String)
 @export var tex_boton_hover: Texture2D
 @export var ocultar_barra_velam_abajo := true
 
+@export_group("Posición de la Tinta")
+@export var tinta_arriba := true                 # true = arriba a la izquierda, false = abajo como antes
+@export var tinta_pos := Vector2(62, 122.5)       # desde la esquina superior izquierda (justo debajo de las barras de Velam)
+
 @export_group("Menú de acciones (abanico estilo E33)")
 @export var tam_pincelada := Vector2(270, 34)      # cada trazo del menú
 @export var tam_letra_pincelada := 15
@@ -80,6 +84,7 @@ signal dilema_elegido(op: String)
 @export var c_papel := Color("#80602E")
 @export var c_texto := Color("#F2E8D5")
 @export var c_error := Color("#C83E6B")
+@export var c_tinta := Color("#6CC6FF")      # color de los segmentos de Tinta (azul tipo Expedition 33)
 @export var tex_divisor: Texture2D = preload("res://ui_trivia/divisor.png")
 @export var tex_sello: Texture2D = preload("res://ui_trivia/sello.png")
 
@@ -98,6 +103,7 @@ var hud_vida_oculto: Node
 var lbl_vida: Label
 var fila_velam_info: HBoxContainer
 var puntos_tinta: Array[Panel] = []
+var lbl_tinta_num: Label
 var menu: Control
 var lbl_mensaje: Label
 var anillo: AnilloParry
@@ -194,8 +200,12 @@ func actualizar(d: Dictionary) -> void:
 		puntos_tinta[i].visible = i < d.tinta_max
 		var lleno: bool = i < d.tinta
 		var sb := puntos_tinta[i].get_theme_stylebox("panel") as StyleBoxFlat
-		sb.bg_color = c_magia if lleno else Color(0.06, 0.05, 0.1, 0.85)
-		sb.border_color = c_oro if lleno else Color(c_magia, 0.35)
+		sb.bg_color = c_tinta if lleno else Color(0.06, 0.1, 0.22, 0.9)
+		sb.border_color = c_tinta.lightened(0.6) if lleno else Color(c_tinta, 0.45)
+		sb.shadow_color = Color(c_tinta, 0.8) if lleno else Color(0, 0, 0, 0)   # resplandor solo si está lleno
+		sb.shadow_size = 9 if lleno else 0
+	if lbl_tinta_num != null:
+		lbl_tinta_num.text = str(d.tinta)
 
 
 func mostrar_menu(opciones: Array) -> void:
@@ -356,19 +366,46 @@ func _construir() -> void:
 
 	var fila_tinta := HBoxContainer.new()
 	fila_tinta.add_theme_constant_override("separation", 12)
-	velam.add_child(fila_tinta)
-	fila_tinta.add_child(_label("TINTA", 16, c_oro))
+	if tinta_arriba:
+		raiz.add_child(fila_tinta)
+		fila_tinta.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		fila_tinta.position = tinta_pos
+	else:
+		velam.add_child(fila_tinta)
+	fila_tinta.add_theme_constant_override("separation", 6)
+	# Rombo con el número de Tinta (como el de los AP de Expedition 33)
+	var rombo := Control.new()
+	rombo.custom_minimum_size = Vector2(34, 34)
+	fila_tinta.add_child(rombo)
+	var rb := Panel.new()
+	var sbr := StyleBoxFlat.new()
+	sbr.bg_color = Color(0.06, 0.12, 0.26, 0.98)
+	sbr.border_color = c_tinta.lightened(0.35)
+	sbr.set_border_width_all(2)
+	sbr.shadow_color = Color(c_tinta, 0.75)      # resplandor
+	sbr.shadow_size = 9
+	rb.add_theme_stylebox_override("panel", sbr)
+	rb.size = Vector2(22, 22)
+	rb.position = Vector2(6, 6)
+	rb.pivot_offset = Vector2(11, 11)
+	rb.rotation = PI / 4.0
+	rombo.add_child(rb)
+	lbl_tinta_num = _label("0", 16, c_texto)
+	lbl_tinta_num.set_anchors_preset(Control.PRESET_FULL_RECT)
+	lbl_tinta_num.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl_tinta_num.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	rombo.add_child(lbl_tinta_num)
+	# Segmentos inclinados (uno por cada punto de Tinta máxima)
 	for i in 6:
 		var p := Panel.new()
 		var sb := StyleBoxFlat.new()
-		sb.bg_color = c_magia
-		sb.border_color = c_oro
-		sb.set_border_width_all(2)
-		sb.set_corner_radius_all(2)
+		sb.bg_color = c_tinta
+		sb.border_color = c_tinta.lightened(0.4)
+		sb.set_border_width_all(1)
+		sb.skew = Vector2(0.45, 0)
 		p.add_theme_stylebox_override("panel", sb)
-		p.custom_minimum_size = Vector2(18, 18)
-		p.rotation = PI / 4.0
-		p.pivot_offset = Vector2(9, 9)
+		p.custom_minimum_size = Vector2(26, 11)
+		p.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		fila_tinta.add_child(p)
 		puntos_tinta.append(p)
 
@@ -381,6 +418,7 @@ func _construir() -> void:
 		tv.position = Vector2(-tv.size.x - 22, -tv.size.y - 8)
 		raiz.add_child(tv)
 		velam.visible = false                  # la fila vieja de Tinta pasa a la tarjeta
+		fila_tinta.visible = false
 		puntos_tinta.clear()
 		var zona := Rect2(tv.size * velam_tinta.position, tv.size * velam_tinta.size)
 		tv.add_child(_tapa(zona.grow(2.0)))
@@ -398,11 +436,11 @@ func _construir() -> void:
 			seg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			tv.add_child(seg)
 			puntos_tinta.append(seg)
-		var rombo := Rect2(tv.size * velam_rombo.position, tv.size * velam_rombo.size)
-		tv.add_child(_tapa(rombo, Color("#1C4FB8")))
-		lbl_rombo = _label("1", int(rombo.size.y * 0.85), c_texto)
-		lbl_rombo.position = rombo.position
-		lbl_rombo.size = rombo.size
+		var zona_rombo := Rect2(tv.size * velam_rombo.position, tv.size * velam_rombo.size)
+		tv.add_child(_tapa(zona_rombo, Color("#1C4FB8")))
+		lbl_rombo = _label("1", int(zona_rombo.size.y * 0.85), c_texto)
+		lbl_rombo.position = zona_rombo.position
+		lbl_rombo.size = zona_rombo.size
 		lbl_rombo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		lbl_rombo.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		tv.add_child(lbl_rombo)

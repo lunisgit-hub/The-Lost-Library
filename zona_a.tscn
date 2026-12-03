@@ -47,7 +47,7 @@
 [ext_resource type="Script" uid="uid://bp17ynum7alra" path="res://salud.gd" id="41_salud"]
 [ext_resource type="PackedScene" uid="uid://bejrng75pgwqi" path="res://hud.tscn" id="42_hudvida"]
 [ext_resource type="Script" uid="uid://drqvtol6v0bg2" path="res://combate_manager.gd" id="43_combate"]
-[ext_resource type="PackedScene" path="res://hud_trivia.tscn" id="44_trivia"]
+[ext_resource type="PackedScene" uid="uid://clb36t5eslp0h" path="res://hud_trivia.tscn" id="44_trivia"]
 [ext_resource type="Script" uid="uid://hikg2st0bjcs" path="res://hud_combate.gd" id="45_hudcomb"]
 [ext_resource type="Script" uid="uid://d2oc7cwtpawe4" path="res://enemigo_combate.gd" id="46_enemigo"]
 [ext_resource type="PackedScene" path="res://escarabajo_tinta.tscn" id="50_escarabajo"]
