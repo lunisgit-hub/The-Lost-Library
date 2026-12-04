@@ -33,6 +33,8 @@ var enfriado := false                   # tras huir: no vuelve a pelear hasta qu
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS    # su luz se anima aunque el mundo esté en pausa
 	add_to_group("enemigo_combate")
+	if nombre.to_lower().contains("caballero"):
+		tarjeta = 2    # los caballeros (también los de los pisos generados) usan su tarjeta y su música
 	turno = Node.new()
 	turno.name = "TurnoEnemigo"
 	turno.set_script(load("res://turno_enemigo.gd"))
