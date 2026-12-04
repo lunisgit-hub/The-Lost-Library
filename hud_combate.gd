@@ -49,6 +49,8 @@ signal dilema_elegido(op: String)
 @export var tex_tarjeta_velam: Texture2D = preload("res://ui_combate/tarjeta_3.png")
 @export var tex_tarjeta_enemigo_1: Texture2D = preload("res://ui_combate/tarjeta_1.png")
 @export var tex_tarjeta_enemigo_2: Texture2D = preload("res://ui_combate/tarjeta_2.png")
+## Tarjeta del jefe (El Último Bibliotecario). Sin ella el jefe usa la barra con la rosa.
+@export var tex_tarjeta_jefe: Texture2D = preload("res://ui_combate/tarjeta_jefe.png")
 @export var ancho_tarjeta_velam := 300.0
 @export var ancho_tarjeta_enemigo := 250.0
 @export var c_vida_e33 := Color("#C8304A")
@@ -58,13 +60,13 @@ signal dilema_elegido(op: String)
 @export var velam_numeros := Rect2(0.46, 0.585, 0.45, 0.137)
 @export var velam_tinta := Rect2(0.19, 0.792, 0.65, 0.068)
 @export var velam_rombo := Rect2(0.13, 0.835, 0.095, 0.1)
-@export var velam_tapas: Array[Rect2] = [Rect2(0.125, 0.51, 0.18, 0.15), Rect2(0.56, 0.87, 0.26, 0.1)]
+@export var velam_tapas: Array[Rect2] = []   # lo pintado ya se borró en la imagen
 @export var enemigo1_vida := Rect2(0.1, 0.685, 0.63, 0.058)
 @export var enemigo1_numeros := Rect2(0.62, 0.612, 0.22, 0.115)
-@export var enemigo1_tapas: Array[Rect2] = [Rect2(0.11, 0.78, 0.07, 0.14), Rect2(0.18, 0.765, 0.64, 0.1)]
+@export var enemigo1_tapas: Array[Rect2] = []   # lo pintado ya se borró en la imagen
 @export var enemigo2_vida := Rect2(0.15, 0.713, 0.6, 0.062)
 @export var enemigo2_numeros := Rect2(0.64, 0.598, 0.27, 0.132)
-@export var enemigo2_tapas: Array[Rect2] = [Rect2(0.152, 0.84, 0.07, 0.12), Rect2(0.205, 0.765, 0.63, 0.1), Rect2(0.57, 0.88, 0.27, 0.095)]
+@export var enemigo2_tapas: Array[Rect2] = []   # lo pintado ya se borró en la imagen
 
 @export_group("Diseño Dilema (Leer / Quemar)")
 @export var usar_tex_panel_dilema := false
@@ -97,6 +99,7 @@ var barra_enemigo: ProgressBar
 var barra_velam: ProgressBar
 var tarjeta_velam := {}           # {raiz, barra, numero}
 var tarjetas_enemigo: Array = []  # tarjeta 1 y 2
+var tarjeta_jefe := {}
 var tarjeta_activa := {}          # la del enemigo de esta pelea (vacía con el jefe)
 var lbl_rombo: Label              # Tinta en el rombo de la tarjeta de Velam
 var hud_vida_oculto: Node
@@ -147,10 +150,15 @@ func abrir(nombre: String, descripcion: String = "", es_jefe := false, tarjeta :
 	if usar_tarjetas and not tarjetas_enemigo.is_empty():
 		for t in tarjetas_enemigo:
 			t.raiz.visible = false
-		if not es_jefe:
+		if not tarjeta_jefe.is_empty():
+			tarjeta_jefe.raiz.visible = false
+		if es_jefe and not tarjeta_jefe.is_empty():
+			tarjeta_activa = tarjeta_jefe
+		elif not es_jefe:
 			tarjeta_activa = tarjetas_enemigo[clampi(tarjeta - 1, 0, tarjetas_enemigo.size() - 1)]
+		if not tarjeta_activa.is_empty():
 			tarjeta_activa.raiz.visible = true
-		barra_enemigo.visible = es_jefe          # el jefe conserva su barra con retrato
+		barra_enemigo.visible = tarjeta_activa.is_empty()   # solo si el jefe no tiene tarjeta
 	if ocultar_hud_vida_en_combate and get_tree().current_scene:
 		var h := get_tree().current_scene.get_node_or_null("HUD")
 		if h != null and h is CanvasLayer and h.visible:
@@ -453,6 +461,11 @@ func _construir() -> void:
 			te.raiz.visible = false
 			raiz.add_child(te.raiz)
 			tarjetas_enemigo.append(te)
+		if tex_tarjeta_jefe != null:
+			tarjeta_jefe = _crear_tarjeta(tex_tarjeta_jefe, ancho_tarjeta_enemigo, enemigo1_vida, enemigo1_numeros, enemigo1_tapas)
+			tarjeta_jefe.raiz.position = Vector2(18, 10)
+			tarjeta_jefe.raiz.visible = false
+			raiz.add_child(tarjeta_jefe.raiz)
 
 	menu = Control.new()
 	menu.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
@@ -873,7 +886,6 @@ func _crear_tarjeta(tex: Texture2D, ancho: float, vida: Rect2, numeros: Rect2, t
 	for r in tapas:
 		t.add_child(_tapa(Rect2(t.size * r.position, t.size * r.size)))
 	var zona_num := Rect2(t.size * numeros.position, t.size * numeros.size)
-	t.add_child(_tapa(zona_num))
 	var barra := ProgressBar.new()
 	barra.show_percentage = false
 	_estilo_barra_e33(barra)
