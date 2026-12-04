@@ -751,6 +751,9 @@ size = Vector3(12.5, 6, 0.8)
 [sub_resource type="BoxShape3D" id="BoxShape3D_jqj46"]
 size = Vector3(12.5, 6, 0.8)
 
+[sub_resource type="BoxShape3D" id="Box_bloqueo_plantas"]
+size = Vector3(13.4, 6, 13.2)
+
 [node name="Main" type="Node3D" unique_id=857024996]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=186748938]
@@ -2615,3 +2618,13 @@ transform = Transform3D(-0.51234305, -1.2686813, 3.2214825, -0.19926643, 3.26197
 
 [node name="escalera2" parent="." unique_id=1012708777 instance=ExtResource("32_g5tc1")]
 transform = Transform3D(-0.51234305, -1.2686813, 3.2214825, -0.19926643, 3.26197, 1.2529349, -3.4565597, -3.4257926e-07, -0.5497296, -13.241724, 1.8168254, 7.723957)
+
+[node name="Bloqueo_Plantas_Salida" type="StaticBody3D" parent="."]
+
+[node name="Izquierda" type="CollisionShape3D" parent="Bloqueo_Plantas_Salida"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.3, 3, -1.4)
+shape = SubResource("Box_bloqueo_plantas")
+
+[node name="Derecha" type="CollisionShape3D" parent="Bloqueo_Plantas_Salida"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.25, 3, -1.4)
+shape = SubResource("Box_bloqueo_plantas")

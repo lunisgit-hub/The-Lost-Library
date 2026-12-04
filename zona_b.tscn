@@ -482,7 +482,7 @@ transform = Transform3D(0.47493568, 0, 0, 0, 0.47493568, 0, 0, 0, 0.47493568, -0
 [node name="Disparador" type="Area3D" parent="puertas/puerta" unique_id=748871759]
 transform = Transform3D(0.2054442, 0, 0, 0, 0.2054442, 0, 0, 0, 0.2054442, -0.404818, -0.476318, 2.5056403)
 script = ExtResource("2_7ursy")
-escena_siguiente = "res://zona_c.tscn"
+escena_siguiente = "res://piso_a.tscn"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="puertas/puerta/Disparador" unique_id=475158526]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.933351, 1.3627036, -12.40699)
@@ -572,7 +572,7 @@ tex_divisor = ExtResource("zc_div")
 tex_sello = ExtResource("zc_marco")
 
 [node name="Techo" type="Node3D" parent="." unique_id=947770770]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6154299, 3.0984297, -10.810226)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6154299, 0.7984297, -10.810226)
 script = ExtResource("35_ppckn")
 
 [node name="techogood" parent="Techo" unique_id=1841430625 instance=ExtResource("36_qnp7s")]
