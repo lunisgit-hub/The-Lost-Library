@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bejrng75pgwqi" path="res://hud.tscn" id="7_hud"]
 [ext_resource type="Script" uid="uid://bedyj56pipani" path="res://partida.gd" id="8_par"]
 [ext_resource type="Script" uid="uid://drqvtol6v0bg2" path="res://combate_manager.gd" id="9_com"]
-[ext_resource type="PackedScene" path="res://hud_trivia.tscn" id="10_tri"]
+[ext_resource type="PackedScene" uid="uid://clb36t5eslp0h" path="res://hud_trivia.tscn" id="10_tri"]
 [ext_resource type="Script" uid="uid://hikg2st0bjcs" path="res://hud_combate.gd" id="11_hc"]
 [ext_resource type="Texture2D" uid="uid://sxatqpf6nrjp" path="res://assets/wmremove-transformed (1).jpeg" id="12_fondo"]
 [ext_resource type="FontFile" uid="uid://8rni6rlap7cg" path="res://assets/Cinzel-VariableFont_wght.ttf" id="13_fuente"]
@@ -62,6 +62,7 @@ environment = SubResource("Entorno")
 [node name="Sala" type="Node3D" parent="." unique_id=449902877]
 process_mode = 3
 script = ExtResource("1_zc")
+solo_utilidades = null
 
 [node name="Personaje" type="CharacterBody3D" parent="." unique_id=1622784705 node_paths=PackedStringArray("camara") groups=["jugador"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 38)

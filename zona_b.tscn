@@ -19,7 +19,7 @@
 [ext_resource type="Script" uid="uid://bylh5217rak2e" path="res://herramientas/techo_oculta_cerca.gd" id="35_ppckn"]
 [ext_resource type="PackedScene" uid="uid://c2cqilkwfqubi" path="res://modelos_zona_A/techogood.glb" id="36_qnp7s"]
 [ext_resource type="PackedScene" uid="uid://px6uiyki7ny0" path="res://modelos_zona_A/techo.glb" id="37_gvaca"]
-[ext_resource type="PackedScene" path="res://personaje/heroe.tscn" id="90_heroe"]
+[ext_resource type="PackedScene" uid="uid://koxyggx53a15" path="res://personaje/heroe.tscn" id="90_heroe"]
 [ext_resource type="Script" uid="uid://bp17ynum7alra" path="res://salud.gd" id="92_salud"]
 [ext_resource type="PackedScene" uid="uid://bejrng75pgwqi" path="res://hud.tscn" id="93_hud"]
 [ext_resource type="PackedScene" uid="uid://dg84m1v6b8q3e" path="res://errante.tscn" id="zb_caballero"]
@@ -36,7 +36,7 @@
 [ext_resource type="Texture2D" uid="uid://bupiamhyqq8kw" path="res://assets/Hexagonal Shape Cleanup (2).png" id="zc_hex"]
 [ext_resource type="Texture2D" uid="uid://dcu1botksc78y" path="res://assets/Hexagonal_Shape_Cleanup-removebg-preview.png" id="zc_hex2"]
 [ext_resource type="Texture2D" uid="uid://clmtcab1hg42q" path="res://assets/wmremove-transformed.webp" id="zc_marco"]
-[ext_resource type="PackedScene" path="res://hud_trivia.tscn" id="zc_tri"]
+[ext_resource type="PackedScene" uid="uid://clb36t5eslp0h" path="res://hud_trivia.tscn" id="zc_tri"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ydptd"]
 size = Vector3(12.5, 6, 0.8)
@@ -288,7 +288,7 @@ omni_range = 1.0
 [node name="Escarabajos" type="Node3D" parent="." unique_id=536097664]
 
 [node name="B1_Escarabajo" parent="Escarabajos" unique_id=1200735772 instance=ExtResource("zb_escarabajo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 1, 14)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.9940796, 1, 14)
 tono = 120.0
 
 [node name="Combate" type="Node" parent="Escarabajos/B1_Escarabajo" unique_id=651265474]
