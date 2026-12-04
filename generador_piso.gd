@@ -85,9 +85,20 @@ func _ready() -> void:
 	destino_nodo = null
 	_crear_mapa()
 	colocar_jugador()
-	get_tree().process_frame.connect(_cuadro)
+	if not get_tree().process_frame.is_connected(_cuadro):
+		get_tree().process_frame.connect(_cuadro)
 	_precalentar()
 	print("piso ", tema, ": ", orden.size(), " salas, semilla ", rng.seed)
+
+
+func _exit_tree() -> void:
+	var tree := get_tree()
+	if tree and tree.process_frame.is_connected(_cuadro):
+		tree.process_frame.disconnect(_cuadro)
+	for m in marcas:
+		if typeof(m) == TYPE_DICTIONARY and is_instance_valid(m.get("nodo")):
+			m["nodo"].queue_free()
+	marcas.clear()
 
 
 func _buscar_mundo() -> WorldEnvironment:
@@ -547,12 +558,12 @@ func _marcar(e: Node3D) -> void:
 	marca.name = "MarcaEnemigo"
 	raiz.add_child(marca)
 	marca.visible = false
-	var brillo := StandardMaterial3D.new()
-	brillo.albedo_color = ROJO
-	brillo.emission_enabled = true
-	brillo.emission = ROJO
-	brillo.emission_energy_multiplier = 4.0
-	brillo.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	var mat_brillo := StandardMaterial3D.new()
+	mat_brillo.albedo_color = ROJO
+	mat_brillo.emission_enabled = true
+	mat_brillo.emission = ROJO
+	mat_brillo.emission_energy_multiplier = 4.0
+	mat_brillo.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	var rombo := MeshInstance3D.new()
 	var esfera := SphereMesh.new()
 	esfera.radius = 0.22
@@ -560,7 +571,7 @@ func _marcar(e: Node3D) -> void:
 	esfera.radial_segments = 4
 	esfera.rings = 2
 	rombo.mesh = esfera
-	rombo.material_override = brillo
+	rombo.material_override = mat_brillo
 	rombo.position = Vector3(0, alto + 0.7, 0)
 	rombo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	marca.add_child(rombo)
@@ -571,7 +582,7 @@ func _marcar(e: Node3D) -> void:
 	tor.ring_segments = 6
 	var aro := MeshInstance3D.new()
 	aro.mesh = tor
-	aro.material_override = brillo
+	aro.material_override = mat_brillo
 	aro.position = Vector3(0, 0.04, 0)
 	aro.scale = Vector3(1, 0.1, 1)
 	aro.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -581,18 +592,21 @@ func _marcar(e: Node3D) -> void:
 
 
 func _precalentar() -> void:
-	if camara == null:
+	if camara == null or not is_inside_tree():
 		return
-	var tr = get_node_or_null("/root/Transicion")
-	var tapar: bool = tr != null and not tr.get("ocupado")
+	var trans = get_node_or_null("/root/Transicion")
+	var tapar: bool = trans != null and not trans.get("ocupado")
 	if tapar:
-		var velo: CanvasItem = tr.get("velo")
-		velo.modulate = Color(1, 1, 1, 1)
+		var velo: CanvasItem = trans.get("velo")
+		if velo:
+			velo.modulate = Color(1, 1, 1, 1)
 	for k in orden:
 		var sala: Dictionary = salas[k]
-		sala.nodo.visible = true
+		if sala.nodo:
+			sala.nodo.visible = true
 	for w in muros:
-		w.nodo.visible = true
+		if w.nodo:
+			w.nodo.visible = true
 	for e in enemigos:
 		if is_instance_valid(e):
 			e.visible = true
@@ -608,16 +622,22 @@ func _precalentar() -> void:
 	camara.global_position = Vector3(medio.x, lado * 1.1 + 10.0, medio.y + 0.01)
 	camara.look_at(Vector3(medio.x, 0, medio.y), Vector3(0, 0, -1))
 	for i in 3:
+		if not is_inside_tree():
+			return
 		await get_tree().process_frame
+	if not is_inside_tree() or not is_instance_valid(camara):
+		return
 	camara.set_process(true)
 	_entrar_sala(celda_actual)
 	if camara.has_method("saltar"):
 		camara.call("saltar")
-	if tapar:
-		tr.descubrir(0.5)
+	if tapar and is_instance_valid(trans):
+		trans.descubrir(0.5)
 
 
 func _cuadro() -> void:
+	if not is_inside_tree():
+		return
 	t = Time.get_ticks_msec() / 1000.0
 	_mover_marcas()
 
@@ -633,18 +653,32 @@ func _borde(e: Node3D) -> void:
 
 
 func _mover_marcas() -> void:
-	var combate = get_tree().get_first_node_in_group("combate")
+	if not is_inside_tree():
+		return
+	var tree := get_tree()
+	if tree == null:
+		return
+	var combate = tree.get_first_node_in_group("combate")
 	var peleando: bool = combate != null and combate.get("fase") != 0
 	for k in range(marcas.size() - 1, -1, -1):
 		var m: Dictionary = marcas[k]
 		var e = m.enemigo
 		if not is_instance_valid(e) or e.is_queued_for_deletion():
-			m.nodo.queue_free()
+			if is_instance_valid(m.nodo):
+				m.nodo.queue_free()
 			marcas.remove_at(k)
+			continue
+		if not e.is_inside_tree():
+			if is_instance_valid(m.nodo):
+				m.nodo.visible = false
 			continue
 		var combate_e = e.get_node_or_null("Combate")
 		if combate_e and combate_e.get("vencido"):
-			m.nodo.visible = false
+			if is_instance_valid(m.nodo):
+				m.nodo.visible = false
+			continue
+		if not is_instance_valid(m.nodo) or not is_instance_valid(m.rombo):
+			marcas.remove_at(k)
 			continue
 		m.nodo.global_position = e.global_position
 		m.nodo.visible = e.visible and not peleando
