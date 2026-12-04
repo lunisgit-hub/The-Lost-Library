@@ -305,31 +305,37 @@ func entrar(pj: Node3D, e: Node) -> void:
 	pos_pj = pj.global_transform
 	if cuerpo:
 		pos_e = cuerpo.global_transform
-	var tr = get_node_or_null("/root/Transicion")
-	if tr:
-		await tr.cubrir(0.3)
-	pj.global_position = global_position + Vector3(0, 0.1, 4.5)
-	if cuerpo:
+	var trans = get_node_or_null("/root/Transicion")
+	if trans:
+		await trans.cubrir(0.3)
+	if not is_inside_tree():
+		return
+	if is_instance_valid(pj):
+		pj.global_position = global_position + Vector3(0, 0.1, 4.5)
+	if is_instance_valid(cuerpo):
 		cuerpo.global_position = global_position + Vector3(0, 0.1, -4.5)
-	if gen:
+	if is_instance_valid(gen):
 		gen.cambiar_entorno(env)
 		gen.usar_limites(Rect2(global_position.x - 18.0, global_position.z - 18.0, 36.0, 36.0), 14.0)
-	if tr:
-		await tr.descubrir(0.35)
+	if is_instance_valid(trans):
+		await trans.descubrir(0.35)
 
 
 func salir() -> void:
-	var tr = get_node_or_null("/root/Transicion")
-	if tr:
-		await tr.cubrir(0.3)
+	var trans = get_node_or_null("/root/Transicion")
+	if trans:
+		await trans.cubrir(0.3)
+	if not is_inside_tree():
+		activa = false
+		return
 	if is_instance_valid(jugador):
 		jugador.global_transform = pos_pj
 	var vivo: bool = is_instance_valid(combate_nodo) and not combate_nodo.get("vencido")
 	if vivo and is_instance_valid(cuerpo):
 		cuerpo.global_transform = pos_e
-	if gen:
+	if is_instance_valid(gen):
 		gen.cambiar_entorno(gen.entorno_piso)
 		gen.restaurar_limites()
 	activa = false
-	if tr:
-		await tr.descubrir(0.4)
+	if is_instance_valid(trans):
+		await trans.descubrir(0.4)
