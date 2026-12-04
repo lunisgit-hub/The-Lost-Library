@@ -3,18 +3,15 @@
 [ext_resource type="Texture2D" uid="uid://b8tule7junme3" path="res://assets/piso final.jpeg" id="1_bhfh8"]
 [ext_resource type="Script" uid="uid://dqiq8snv1p4iq" path="res://luz_arcoiris.gd" id="2_7ijlv"]
 [ext_resource type="Script" uid="uid://dfube0o7q837r" path="res://luz_parpadeante.gd" id="2_iquii"]
-[ext_resource type="PackedScene" uid="uid://c5t1s685hqs36" path="res://modelos_zona_A/estanteria.glb" id="2_qt6nr"]
+[ext_resource type="PackedScene" uid="uid://cee6dguq4vtga" path="res://modelos_zona_A/estanteria.glb" id="2_qt6nr"]
 [ext_resource type="Script" uid="uid://cchv43eug6720" path="res://personaje.gd" id="3_7ijlv"]
 [ext_resource type="Script" uid="uid://67g8ul8ywidy" path="res://rodar.gd" id="5_iquii"]
 [ext_resource type="Script" uid="uid://bp17ynum7alra" path="res://salud.gd" id="6_xethn"]
 [ext_resource type="Script" uid="uid://c43r45xkk1kmo" path="res://camera_sigue.gd" id="7_i6nld"]
 [ext_resource type="Script" uid="uid://cwuuc77ctuqjg" path="res://texto_arcoiris.gd" id="9_awkn3"]
-[ext_resource type="Script" uid="uid://bylh5217rak2e" path="res://herramientas/techo_oculta_cerca.gd" id="12_572a1"]
-[ext_resource type="PackedScene" uid="uid://byu6eegfbr4iu" path="res://modelos_zona_A/techo.glb" id="13_m4l06"]
-[ext_resource type="PackedScene" uid="uid://cg16o6i2l2ro8" path="res://modelos_zona_A/techogood.glb" id="14_3fwds"]
-[ext_resource type="PackedScene" uid="uid://bn2xii0n4nd31" path="res://modelos_zona_A/libro_mesa.glb" id="15_m4l06"]
+[ext_resource type="PackedScene" uid="uid://buedtbwfdxnwg" path="res://modelos_zona_A/libro_mesa.glb" id="15_m4l06"]
 [ext_resource type="PackedScene" uid="uid://cwg01j32i8xh2" path="res://modelos_zona_A/Meshy_AI_Gothic_Ceiling_Chande_1109160622_texture.glb" id="16_3fwds"]
-[ext_resource type="PackedScene" path="res://personaje/heroe.tscn" id="90_heroe"]
+[ext_resource type="PackedScene" uid="uid://koxyggx53a15" path="res://personaje/heroe.tscn" id="90_heroe"]
 [ext_resource type="Script" uid="uid://ddgug2dvd7ute" path="res://final.gd" id="91_final"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6gx7d"]
@@ -31,9 +28,6 @@ size = Vector3(30, 1, 50)
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lo1d8"]
 radius = 0.35
 height = 1.75
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_uxa2c"]
-size = Vector3(30, 1, 50)
 
 [node name="Final" type="Node3D" unique_id=354453976]
 script = ExtResource("91_final")
@@ -74,6 +68,7 @@ omni_range = 15.838
 script = ExtResource("2_iquii")
 
 [node name="Estantes" type="Node3D" parent="." unique_id=696740793]
+transform = Transform3D(0.9961947, 0, -0.08715574, 0, 1, 0, 0.08715574, 0, 0.9961947, 0.8956413, 0, 0)
 
 [node name="estanteria" parent="Estantes" unique_id=167267752 instance=ExtResource("2_qt6nr")]
 transform = Transform3D(-1.0069997, 0, 6.9271894, 0, 3.9852815, 0, -6.9271894, 0, -1.0069997, -12.557913, 1.7273707, 9.542051)
@@ -203,6 +198,18 @@ transform = Transform3D(6.995736, 0.13908431, 0, -0.244295, 3.9828293, 0.0244345
 [node name="estanteria16" parent="Estantes" unique_id=153057594 instance=ExtResource("2_qt6nr")]
 transform = Transform3D(6.995736, 0.13908431, 0, -0.244295, 3.9828293, 0.024434557, 0.0008527538, -0.013902753, 6.999957, 8.594274, 1.9560637, -10.160503)
 
+[node name="estanteria29" parent="Estantes" unique_id=1951693464 instance=ExtResource("2_qt6nr")]
+transform = Transform3D(6.995736, 0.13908431, 0, -0.244295, 3.9828293, 0.024434557, 0.00085276365, -0.013902752, 6.9999576, 1.4639547, 1.9560637, -9.837199)
+
+[node name="estanteria30" parent="Estantes" unique_id=89692332 instance=ExtResource("2_qt6nr")]
+transform = Transform3D(6.995736, 0.13908431, 0, -0.244295, 3.9828293, 0.024434557, 0.00085276365, -0.013902752, 6.9999576, 4.8988867, 1.9560637, -9.837198)
+
+[node name="estanteria31" parent="Estantes" unique_id=959302368 instance=ExtResource("2_qt6nr")]
+transform = Transform3D(6.995736, 0.13908431, 0, -0.244295, 3.9828293, 0.024434557, 0.00085288286, -0.01390275, 6.9999585, -11.353507, 1.9560637, -9.406883)
+
+[node name="estanteria32" parent="Estantes" unique_id=1941505760 instance=ExtResource("2_qt6nr")]
+transform = Transform3D(6.995736, 0.13908431, 0, -0.244295, 3.9828293, 0.024434557, 0.00085288286, -0.01390275, 6.9999585, -7.9185734, 1.9560637, -9.406881)
+
 [node name="estanteria17" parent="Estantes" unique_id=341042289 instance=ExtResource("2_qt6nr")]
 transform = Transform3D(6.995736, 0.13908431, 0, -0.244295, 3.9828293, 0.024434557, 0.0008527538, -0.013902753, 6.999957, -1.2399254, 1.9560637, -10.160503)
 
@@ -216,7 +223,7 @@ transform = Transform3D(6.995736, 0.13908431, 0, -0.244295, 3.9828293, 0.0244345
 transform = Transform3D(6.995736, 0.13908431, 0, -0.244295, 3.9828293, 0.024434557, 0.0008527538, -0.013902753, 6.999957, -4.86516, 1.9560637, -10.160503)
 
 [node name="Personaje" type="CharacterBody3D" parent="." unique_id=46726790 node_paths=PackedStringArray("camara") groups=["jugador"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.6421356)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9.478328)
 script = ExtResource("3_7ijlv")
 camara = NodePath("Camera3D")
 
@@ -256,7 +263,7 @@ omni_range = 4.5
 omni_attenuation = 1.6
 
 [node name="agradecimientos" type="Label3D" parent="." unique_id=372252127]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.899146, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.899146, -4.3972335)
 pixel_size = 0.015
 text = "¡GRACIAS POR JUGAR!
 ♡
@@ -265,71 +272,6 @@ Luna Cubillos
 Brayan Fonseca
 Juan Bonilla"
 script = ExtResource("9_awkn3")
-
-[node name="Techo" type="Node3D" parent="." unique_id=439855720]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1059837, -10.810226)
-script = ExtResource("12_572a1")
-
-[node name="techogood" parent="Techo" unique_id=131154542 instance=ExtResource("14_3fwds")]
-transform = Transform3D(32.41547, 0, 0, 0, 10.684694, 0, 0, 0, 96.43021, 0.09213257, 7.5989714, 20.369574)
-
-[node name="techogood2" parent="Techo" unique_id=485470783 instance=ExtResource("14_3fwds")]
-transform = Transform3D(32.41547, 0, 0, 0, 10.684694, 0, 0, 0, 98.52311, 0.09213257, 7.5989714, 26.0413)
-
-[node name="techogood4" parent="Techo" unique_id=51326451 instance=ExtResource("14_3fwds")]
-transform = Transform3D(32.41547, 0, 0, 0, 10.684694, 0, 0, 0, 98.52311, 0.09213257, 7.5989714, 14.653758)
-
-[node name="techogood5" parent="Techo" unique_id=1501168450 instance=ExtResource("14_3fwds")]
-transform = Transform3D(32.41547, 0, 0, 0, 10.684694, 0, 0, 0, 98.52311, 0.09213257, 6.6622458, 8.82837)
-
-[node name="techogood3" parent="Techo" unique_id=1659012151 instance=ExtResource("14_3fwds")]
-transform = Transform3D(32.41547, 0, 0, 0, 10.684694, 0, 0, 0, 66.58239, 0.09213257, 7.327508, 30.526583)
-
-[node name="techogood6" parent="Techo" unique_id=56186739 instance=ExtResource("14_3fwds")]
-transform = Transform3D(32.41547, 0, 0, 0, 10.684694, 0, 0, 0, 66.58239, 0.09213257, 5.5790157, 3.1746292)
-
-[node name="techogood7" parent="Techo" unique_id=1900744571 instance=ExtResource("14_3fwds")]
-transform = Transform3D(32.41547, 0, 0, 0, 10.684694, 0, 0, 0, 66.58239, 0.09213257, 5.5790157, 35.614994)
-
-[node name="Arco_0" type="Node3D" parent="Techo" unique_id=445096590]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 5.35)
-
-[node name="techo" parent="Techo/Arco_0" unique_id=1519838565 instance=ExtResource("13_m4l06")]
-transform = Transform3D(29.766241, 0, 0, 0, 7.427978, 0, 0, 0, 4.14336, 0.021804107, 3.4836771, 0.0030349963)
-
-[node name="Arco_1" type="Node3D" parent="Techo" unique_id=515395343]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 11)
-
-[node name="techo" parent="Techo/Arco_1" unique_id=1706510471 instance=ExtResource("13_m4l06")]
-transform = Transform3D(29.766241, 0, 0, 0, 7.427978, 0, 0, 0, 4.14336, 0.021804107, 3.4836771, 0.0030349963)
-
-[node name="Arco_2" type="Node3D" parent="Techo" unique_id=647867661]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 17)
-
-[node name="techo" parent="Techo/Arco_2" unique_id=61318304 instance=ExtResource("13_m4l06")]
-transform = Transform3D(29.766241, 0, 0, 0, 7.427978, 0, 0, 0, 4.14336, 0.021804107, 3.4836771, 0.0030349963)
-
-[node name="Arco_3" type="Node3D" parent="Techo" unique_id=238935002]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 23)
-
-[node name="techo" parent="Techo/Arco_3" unique_id=229338208 instance=ExtResource("13_m4l06")]
-transform = Transform3D(29.766241, 0, 0, 0, 7.427978, 0, 0, 0, 4.14336, 0.021804107, 3.4836771, 0.0030349963)
-
-[node name="Arco_4" type="Node3D" parent="Techo" unique_id=37897644]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 29)
-
-[node name="techo" parent="Techo/Arco_4" unique_id=1195310344 instance=ExtResource("13_m4l06")]
-transform = Transform3D(29.766241, 0, 0, 0, 7.427978, 0, 0, 0, 4.14336, 0.021804107, 3.4836771, 0.0030349963)
-
-[node name="Arco_5" type="Node3D" parent="Techo" unique_id=1006693274]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 34.65)
-
-[node name="techo" parent="Techo/Arco_5" unique_id=909380087 instance=ExtResource("13_m4l06")]
-transform = Transform3D(29.766241, 0, 0, 0, 7.427978, 0, 0, 0, 28.06614, 0.021804107, 2.03203, -1.5529175)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Techo" unique_id=1739159232]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.804844, 20.322342)
-shape = SubResource("BoxShape3D_uxa2c")
 
 [node name="Node3D" type="Node3D" parent="." unique_id=1004003771]
 

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://24celfqtpk5b"
+path="res://.godot/imported/Clair Obscur Expedition 33 (Original Soundtrack) 66 - Forgotten Battlefield - Dualliste.mp3-0df527517350c107973379afc34b76fc.mp3str"
+
+[deps]
+
+source_file="res://audio/Clair Obscur Expedition 33 (Original Soundtrack) 66 - Forgotten Battlefield - Dualliste.mp3"
+dest_files=["res://.godot/imported/Clair Obscur Expedition 33 (Original Soundtrack) 66 - Forgotten Battlefield - Dualliste.mp3-0df527517350c107973379afc34b76fc.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
