@@ -135,7 +135,6 @@ func _sin_chocar(d: Vector3) -> Vector3:
 		consulta.exclude = [(objetivo as CollisionObject3D).get_rid()]
 	var golpe := espacio.intersect_ray(consulta)
 	if not golpe.is_empty():
-		print("Cámara frenada por: ", golpe.collider.name, " | dist al pj: ", golpe.position.distance_to(_foco()))
 		d = golpe.position + golpe.normal * 0.3
 	return d
 

@@ -49,6 +49,9 @@ uniform vec3 abajo : source_color = vec3(0.06, 0.035, 0.015);
 void sky() {
 	vec3 d = EYEDIR;
 	vec3 col = mix(base_baja, base_alta, clamp(d.y, 0.0, 1.0));
+	if (AT_CUBEMAP_PASS) {
+		COLOR = col;
+	} else {
 	vec3 n = normalize(vec3(0.25, 0.35, 0.9));
 	float q = dot(d, n) * 3.5;
 	float banda = exp(-q * q);
@@ -62,6 +65,7 @@ void sky() {
 	float bajo = 1.0 - smoothstep(-0.3, 0.05, d.y);
 	col = mix(col, abajo, bajo * 0.7);
 	COLOR = col;
+	}
 }
 """
 
@@ -169,12 +173,14 @@ func _entorno() -> void:
 		mat.set_shader_parameter(k, paleta[k])
 	var cielo := Sky.new()
 	cielo.sky_material = mat
+	cielo.radiance_size = Sky.RADIANCE_SIZE_32
 	env = Environment.new()
 	env.background_mode = Environment.BG_SKY
 	env.sky = cielo
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = paleta.ambiente
-	env.ambient_light_energy = 1.0
+	env.ambient_light_energy = 1.5
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
 	env.tonemap_exposure = 1.3
 	env.glow_enabled = true
@@ -187,6 +193,8 @@ func _entorno() -> void:
 	env.fog_sky_affect = 0.0
 	env.adjustment_enabled = true
 	env.adjustment_contrast = 1.12
+	if gen:
+		gen.aclarar(env)
 
 
 func _plataforma() -> void:
@@ -310,7 +318,8 @@ func entrar(pj: Node3D, e: Node) -> void:
 		await tr.cubrir(0.3)
 	pj.global_position = global_position + Vector3(0, 0.1, 4.5)
 	if cuerpo:
-		cuerpo.global_position = global_position + Vector3(0, 0.1, -4.5)
+		cuerpo.global_position = global_position + Vector3(0, 0.02, -4.5)
+		cuerpo.global_position.y += _alto_pies(cuerpo)
 	if gen:
 		gen.cambiar_entorno(env)
 		gen.usar_limites(Rect2(global_position.x - 18.0, global_position.z - 18.0, 36.0, 36.0), 14.0)
@@ -333,3 +342,28 @@ func salir() -> void:
 	activa = false
 	if tr:
 		await tr.descubrir(0.4)
+
+
+func _alto_pies(n: Node3D) -> float:
+	var bajo := INF
+	for c in n.find_children("*", "CollisionShape3D", true, false):
+		var cs := c as CollisionShape3D
+		if cs.shape == null or cs.disabled:
+			continue
+		var mitad := 0.0
+		var sh := cs.shape
+		if sh is CapsuleShape3D:
+			mitad = (sh as CapsuleShape3D).height * 0.5
+		elif sh is CylinderShape3D:
+			mitad = (sh as CylinderShape3D).height * 0.5
+		elif sh is BoxShape3D:
+			mitad = (sh as BoxShape3D).size.y * 0.5
+		elif sh is SphereShape3D:
+			mitad = (sh as SphereShape3D).radius
+		else:
+			continue
+		var y := cs.global_position.y - mitad * cs.global_transform.basis.get_scale().y
+		bajo = minf(bajo, y)
+	if bajo == INF:
+		return 0.0
+	return maxf(n.global_position.y - bajo, 0.0)

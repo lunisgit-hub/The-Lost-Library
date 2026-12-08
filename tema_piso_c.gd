@@ -62,7 +62,7 @@ func entorno() -> Environment:
 
 
 func material_suelo() -> Material:
-	return _util().material(Color(0.05, 0.038, 0.03), 0.05, 0.4)
+	return _util().material(Color(0.17, 0.13, 0.1), 0.25, 0.3)
 
 
 func muro(a: Vector3, b: Vector3, normales: Array) -> void:

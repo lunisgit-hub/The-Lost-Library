@@ -30,9 +30,12 @@ func entorno() -> Environment:
 
 func material_suelo() -> Material:
 	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(0.0, 0.61, 0.62)
+	m.albedo_color = Color(0.85, 0.75, 0.68)
 	m.albedo_texture = load("res://herramientas/piso.png")
 	m.roughness = 0.8
+	m.emission_enabled = true
+	m.emission = Color(0.3, 0.2, 0.13)
+	m.emission_energy_multiplier = 0.35
 	return m
 
 

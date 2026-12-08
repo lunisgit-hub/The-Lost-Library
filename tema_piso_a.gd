@@ -12,7 +12,7 @@ func entorno() -> Environment:
 	e.background_mode = Environment.BG_COLOR
 	e.background_color = Color(0.03, 0.04, 0.08)
 	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	e.ambient_light_color = Color(0.26, 0.31, 0.55)
+	e.ambient_light_color = Color(0.42, 0.4, 0.55)
 	e.ambient_light_energy = 0.7
 	e.tonemap_mode = Environment.TONE_MAPPER_ACES
 	e.tonemap_exposure = 1.15
@@ -30,7 +30,7 @@ func entorno() -> Environment:
 
 func material_suelo() -> Material:
 	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(0.13, 0.12, 0.17)
+	m.albedo_color = Color(0.21, 0.2, 0.25)
 	m.roughness = 0.75
 	return m
 

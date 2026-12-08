@@ -304,8 +304,11 @@ func _recolorear() -> void:
 	var original := malla.mesh.surface_get_material(0) as StandardMaterial3D
 	var sm := ShaderMaterial.new()
 	sm.shader = load("res://recolor_tono.gdshader")
+	if original == null:
+		original = malla.get_active_material(0) as StandardMaterial3D
 	if original:
-		sm.set_shader_parameter("textura_color", original.albedo_texture)
+		if original.albedo_texture:
+			sm.set_shader_parameter("textura_color", original.albedo_texture)
 		if original.normal_enabled and original.normal_texture:
 			sm.set_shader_parameter("textura_normal", original.normal_texture)
 			sm.set_shader_parameter("usar_normal", true)

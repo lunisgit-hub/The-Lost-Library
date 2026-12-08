@@ -96,7 +96,6 @@ func _physics_process(delta: float) -> void:
 
 	if nuevo != estado_actual:
 		estado_actual = nuevo
-		print("Enemigo -> ", Estado.keys()[estado_actual])
 
 	match estado_actual:
 		Estado.PATRULLAR:

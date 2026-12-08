@@ -10,7 +10,8 @@ extends Node3D
 @export_range(0.0, 1.0) var prob_enemigo := 0.7
 @export var semilla := 0
 @export_file("*.tscn") var escena_siguiente := ""
-@export_range(0.5, 3.0) var brillo := 1.5
+@export_range(0.5, 6.0) var brillo := 2.9
+@export var probar_jefe := false
 
 const DIRS = [Vector2i(0, -1), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0)]
 
@@ -57,8 +58,8 @@ func _ready() -> void:
 		camara = jugador.get_node_or_null("Camera3D") as Camera3D
 		var pluma := jugador.get_node_or_null("Luz_Pluma") as OmniLight3D
 		if pluma:
-			pluma.light_energy = 1.4 * brillo
-			pluma.omni_range = 8.0
+			pluma.light_energy = 1.2 * brillo
+			pluma.omni_range = 10.0
 			pluma.omni_attenuation = 1.0
 	if camara:
 		camara.set("distancia", 8.5)
@@ -88,6 +89,8 @@ func _ready() -> void:
 	if not get_tree().process_frame.is_connected(_cuadro):
 		get_tree().process_frame.connect(_cuadro)
 	_precalentar()
+	if probar_jefe:
+		_ir_al_jefe()
 	print("piso ", tema, ": ", orden.size(), " salas, semilla ", rng.seed)
 
 
@@ -298,8 +301,8 @@ func poner(ruta: String, pos: Vector3, escala: float, giro_y := 0.0, padre: Node
 func luz(pos: Vector3, color: Color, energia: float, rango: float, padre: Node3D = null) -> OmniLight3D:
 	var l := OmniLight3D.new()
 	l.light_color = color
-	l.light_energy = energia * brillo
-	l.omni_range = rango * (1.0 + (brillo - 1.0) * 0.3)
+	l.light_energy = energia * (0.6 + brillo * 0.4)
+	l.omni_range = rango * (1.0 + (brillo - 1.0) * 0.2)
 	l.omni_attenuation = 1.3
 	(padre if padre else destino()).add_child(l)
 	l.global_position = pos
@@ -538,9 +541,18 @@ func _niebla(e: Environment) -> void:
 	e.fog_light_energy = 1.0
 	e.fog_density = 1.0
 	e.fog_sky_affect = 1.0
-	e.fog_depth_begin = 15.0
-	e.fog_depth_end = 30.0
+	e.fog_depth_begin = 16.0
+	e.fog_depth_end = 36.0
 	e.fog_depth_curve = 1.2
+
+
+func aclarar(e: Environment) -> void:
+	if e == null:
+		return
+	e.ambient_light_energy = e.ambient_light_energy * (1.0 + brillo * 0.35)
+	e.tonemap_exposure = e.tonemap_exposure + 0.1 * brillo
+	e.adjustment_enabled = true
+	e.adjustment_brightness = 1.0 + 0.05 * brillo
 
 
 func _marcar(e: Node3D) -> void:
@@ -633,6 +645,14 @@ func _precalentar() -> void:
 		camara.call("saltar")
 	if tapar and is_instance_valid(trans):
 		trans.descubrir(0.5)
+
+
+func _ir_al_jefe() -> void:
+	for i in 8:
+		await get_tree().process_frame
+	var sala = find_child("SalaJefe", true, false)
+	if sala and jugador:
+		sala.entrar(jugador)
 
 
 func _cuadro() -> void:

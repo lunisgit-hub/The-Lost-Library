@@ -1,6 +1,6 @@
 extends Control
 
-@export var primera_zona := "res://zona_a.tscn"   # recorrido: Zona A -> Zona B -> pisos A, B, C -> jefe -> final
+@export var primera_zona := "res://piso_a.tscn"
 
 func _ready():
 	get_tree().root.set_meta("sobrevivientes", {})
